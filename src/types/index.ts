@@ -41,3 +41,71 @@ export interface Testimonial {
   photo?: string;
   date: string;
 }
+
+export type StayType = 'homestay' | 'rented-house';
+
+export interface StayRoomOption {
+  id: string;
+  name: string;
+  capacity: string;
+  pricePerNight: string;
+  description: string;
+}
+
+export interface StayReview {
+  author: string;
+  location: string;
+  rating: number;
+  date: string;
+  comment: string;
+}
+
+export interface StayNearbyAttraction {
+  name: string;
+  distance: string;
+  driveTime: string;
+}
+
+export interface StayAmenityCategory {
+  category: string;
+  items: string[];
+}
+
+export interface StayImage {
+  url: string;
+  caption: string;
+  category: 'exterior' | 'interior' | 'bedroom' | 'kitchen' | 'view';
+}
+
+export interface Stay {
+  id: string;
+  slug: string;
+  type: StayType;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  badge: string;
+  location: string;
+  address: string;
+  rating: number;
+  reviewCount: number;
+  startingPrice: string;
+  priceUnit: string;
+  guestCapacity: string;
+  bedroomCount: string;
+  bathroomCount: string;
+  heroImage: string;
+  images: StayImage[];
+  summary: string;
+  detailedDescription: string[];
+  keyHighlights: string[];
+  amenityCategories: StayAmenityCategory[];
+  roomConfigurations: StayRoomOption[];
+  houseRules: string[];
+  checkInTime: string;
+  checkOutTime: string;
+  nearbyAttractions: StayNearbyAttraction[];
+  reviews: StayReview[];
+  contactPhone: string;
+  categoryParam: string;
+}

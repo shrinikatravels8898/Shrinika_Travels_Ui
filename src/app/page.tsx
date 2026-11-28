@@ -1,1335 +1,1222 @@
 "use client";
-import { useState, Suspense } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { BookingForm } from "../components/forms/BookingForm";
-import { Button } from "../components/ui/Button";
-import { VEHICLES } from "../constants";
-import { VehicleCategory } from "../types";
-import {
-  Tag,
-  ThumbsUp,
-  CreditCard,
-  Globe,
-  Phone,
-  Mail,
-  MapPin,
-  Home,
-  Key,
-  CheckCircle2,
-  ShieldCheck,
-  Clock,
-  Sparkles,
-  CarFront,
-} from "lucide-react";
-import { fadeUp, staggerContainer } from "../animations/variants";
-import SEO from "../components/seo/SEO";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {
+  Car,
+  Plane,
+  MapPin,
+  Waves,
+  Bike,
+  Home,
+  Clock,
+  ShieldCheck,
+  Star,
+  Check,
+  MessageCircle,
+  Phone,
+  ArrowRight,
+  Navigation,
+  Utensils,
+  Key,
+  Anchor,
+  Compass,
+} from "lucide-react";
+import SEO from "../components/seo/SEO";
+import { VEHICLES } from "../constants";
 
 export default function HomePage() {
-  const [selectedCategory, setSelectedCategory] = useState<
-    VehicleCategory | "all"
-  >("all");
-  const router = useRouter();
+  // Booking Form State
+  const [tripType, setTripType] = useState<"Airport transfer" | "Outstation" | "Local sightseeing">("Airport transfer");
+  const [fromLocation, setFromLocation] = useState("");
+  const [toLocation, setToLocation] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [cabType, setCabType] = useState("Sedan");
+  const [phone, setPhone] = useState("");
+  const [errors, setErrors] = useState<{ from?: boolean; to?: boolean; phone?: boolean }>({});
+  const [statusMsg, setStatusMsg] = useState("We reply within minutes, any hour.");
+  const [showWaFloating, setShowWaFloating] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>("all");
+  const [fleetFilter, setFleetFilter] = useState<string>("all");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const filteredVehicles =
-    selectedCategory === "all"
-      ? VEHICLES
-      : VEHICLES.filter((v) => v.category === selectedCategory);
-
-  const categories: { label: string; value: VehicleCategory | "all" }[] = [
-    { label: "ALL", value: "all" },
-    { label: "SEDAN / TOWN TAXI", value: "town" },
-    { label: "HYBRID / EXECUTIVE", value: "hybrid" },
-    { label: "INNOVA / LUXURY MPV", value: "limousine" },
-    { label: "ERTIGA / SUV TAXI", value: "suv" },
+  const HOME_FAQS = [
+    {
+      q: "How do I book a cab or homestay with Shrinika Travels?",
+      a: "You can book instantly using the fare calculator on this homepage, via our online booking portal, or by messaging us directly on WhatsApp (+91 7353837847). We confirm driver allocation and exact details within 5 minutes with zero advance booking fees for local journeys.",
+    },
+    {
+      q: "What happens if my train arriving at Murudeshwar Railway Station (MRDW) is delayed?",
+      a: "We track live train arrival timings at Murudeshwar, Bhatkal, and Honnavar. Your assigned chauffeur will wait at the railway station portico with zero extra waiting fee for the first 60 minutes after actual arrival.",
+    },
+    {
+      q: "Are tolls, driver allowances (bata), and fuel included in the quoted fare?",
+      a: "Yes! Shrinika Travels guarantees 100% upfront, transparent billing. All outstation quotes clearly outline fuel, air-conditioning, and driver allowances. Tolls and interstate entry permits are either bundled into all-inclusive packages or stated transparently at actuals with zero hidden surprises.",
+    },
+    {
+      q: "How far are your homestays and private villas from Murudeshwar Temple & Beach?",
+      a: "Both properties are located just 2 to 4 minutes drive (1 to 2 km) from the Murudeshwar Rajagopuram, Shiva Statue, and main beach, situated in peaceful, scenic surroundings. Complimentary railway station pickup & drop is included with your stay.",
+    },
+    {
+      q: "How early should I book for Mangaluru (IXE) or Goa (GOI/GOX) airport transfers?",
+      a: "We recommend reserving at least 12 to 24 hours in advance to guarantee vehicle allocation. However, our 24/7 standby dispatch desk can also handle emergency short-notice airport runs based on availability.",
+    },
+    {
+      q: "Can the driver pause for meals, photography, or temple visits along the route?",
+      a: "Absolutely! Our chauffeurs are friendly local experts who understand family travel. You are welcome to pause for hygienic restaurant breaks, scenic viewpoint photos along NH-66, or quick temple visits without any hassle.",
+    },
+    {
+      q: "What payment methods do you accept?",
+      a: "We accept Google Pay, PhonePe, Paytm, all UPI apps, bank transfers, and cash directly to your chauffeur upon comfortable arrival at your destination.",
+    },
   ];
+
+  const displayedVehicles =
+    fleetFilter === "all"
+      ? VEHICLES
+      : fleetFilter === "sedan"
+      ? VEHICLES.filter((v) => v.category === "town" || v.category === "hybrid")
+      : fleetFilter === "ertiga"
+      ? VEHICLES.filter((v) => v.name.toLowerCase().includes("ertiga"))
+      : fleetFilter === "innova"
+      ? VEHICLES.filter((v) => v.name.toLowerCase().includes("innova"))
+      : fleetFilter === "suv"
+      ? VEHICLES.filter((v) => v.name.toLowerCase().includes("xuv700") || v.category === "suv")
+      : VEHICLES;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowWaFloating(window.scrollY > 300);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleChipClick = (destination: string) => {
+    setToLocation(destination);
+    setErrors((prev) => ({ ...prev, to: false }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newErrors: { from?: boolean; to?: boolean; phone?: boolean } = {};
+
+    if (!fromLocation.trim()) newErrors.from = true;
+    if (!toLocation.trim()) newErrors.to = true;
+    const cleanPhone = phone.replace(/\D/g, "");
+    if (cleanPhone.length < 10) newErrors.phone = true;
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      setStatusMsg("Please fill the highlighted fields.");
+      return;
+    }
+
+    const message = [
+      `Hi Shrinika Travels, I’d like a fare for a ${tripType} (${cabType}).`,
+      `Pickup: ${fromLocation}`,
+      `Drop: ${toLocation}`,
+      `Date: ${date || "Flexible"} ${time}`,
+      `My number: ${phone}`,
+    ].join("\n");
+
+    setStatusMsg("Opening WhatsApp with your details…");
+    const waUrl = `https://wa.me/917353837847?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, "_blank");
+  };
+
   return (
-    <div className="flex flex-col min-h-screen relative overflow-x-hidden">
+    <div className="flex flex-col min-h-screen relative overflow-x-hidden bg-[#f2f7f6] text-[#0b2a35] font-sans selection:bg-[#f5a300] selection:text-[#2a1c00]">
       <SEO
-        title="Shrinika Travels | Premium Taxi, Homestay & Rented House Service"
-        description="Book your taxi ride, homestay, or rented house securely online with Shrinika Travels. Fast, simple, and reliable travel and stay services."
+        title="Shrinika Travels – Cabs and tours in Murudeshwar"
+        description="Doorstep cabs, outstation taxi, temple-coast tours, Netrani Island scuba trips, and airport transfers to Mangaluru, Goa, and Bengaluru."
       />
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[95vh] flex items-center justify-center pt-24 pb-32">
+
+      {/* 1. HERO SECTION (RICH SCENIC BACKGROUND + ANIMATED TAXI SCENE) */}
+      <div className="relative overflow-hidden bg-[#0b2a35] text-white" id="top">
+        {/* Real Coastal Travel Background Photography */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=2000"
-            alt="Hero Taxi"
-            className="w-full h-full object-cover object-center"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=2000"
+            alt="Murudeshwar Coastal Road & Beach"
+            className="w-full h-full object-cover object-center scale-105 opacity-25 filter contrast-125 saturate-150"
           />
-          <div className="absolute inset-0 bg-dark-950/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0b2a35]/90 via-[#0f4552]/80 to-[#13606b]/95" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(245,163,0,0.12)_0,transparent_60%)]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="mb-12"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-widest uppercase mb-4 text-sm md:text-base drop-shadow-md"
-            >
-              Enjoy Comfortable Trip
-            </motion.h4>
-            <motion.h1
-              variants={fadeUp}
-              className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 drop-shadow-lg"
-            >
-              Order Taxi Online
-            </motion.h1>
-          </motion.div>
+        {/* Animated SVG Scene Backdrop */}
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none select-none z-0"
+          viewBox="0 0 1440 800"
+          preserveAspectRatio="xMaxYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="roadGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#13606b" stopOpacity="0" />
+              <stop offset="1" stopColor="#06191f" stopOpacity=".72" />
+            </linearGradient>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+          </defs>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
-            className="mt-8 w-full"
-          >
-            <Suspense
-              fallback={
-                <div className="h-24 bg-white/10 animate-pulse rounded-2xl" />
-              }
-            >
-              <BookingForm variant="transparent-horizontal" />
-            </Suspense>
-          </motion.div>
-        </div>
-      </section>
+          {/* Soft route glow and distant coastal skyline */}
+          <circle cx="1110" cy="570" r="150" fill="#f5a300" opacity=".08" filter="url(#softGlow)" />
+          <g fill="#061f29" opacity=".34">
+            <path d="M0 620h110v-92H0zM24 528h62v-28H24zM145 620V550h90v70zM160 550v-46h60v46z" />
+            <path d="M1120 620V500h100v120zM1138 500v-52h64v52zM1240 620V535h120v85zM1260 535v-42h80v42z" />
+            <path d="M1320 620V470h70v150zM1335 470v-35h40v35z" />
+          </g>
+          <g fill="#f5a300" opacity=".24">
+            <rect x="42" y="548" width="9" height="12" rx="2" />
+            <rect x="66" y="548" width="9" height="12" rx="2" />
+            <rect x="1170" y="520" width="9" height="12" rx="2" />
+            <rect x="1192" y="520" width="9" height="12" rx="2" />
+            <rect x="1280" y="555" width="9" height="12" rx="2" />
+            <rect x="1304" y="555" width="9" height="12" rx="2" />
+          </g>
 
-      {/* Trust & Guarantee Ribbon */}
-      <section className="bg-dark-950 border-b border-primary-500/30 py-8 relative z-20 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm">100% Sanitized Fleet</h4>
-                <p className="text-gray-400 text-xs">Pristine AC cabs for all trips</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
-                <Tag className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm">Zero Surge Pricing</h4>
-                <p className="text-gray-400 text-xs">Upfront & transparent billing</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm">24/7 Cab Dispatch</h4>
-                <p className="text-gray-400 text-xs">Day & night prompt pickups</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary-500/10 text-primary-500 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm">Verified Chauffeurs</h4>
-                <p className="text-gray-400 text-xs">Experienced on coastal routes</p>
-              </div>
-            </div>
+          {/* Map route with destination pin */}
+          <path
+            d="M790 565 C900 475 970 650 1085 550 S1270 455 1370 520"
+            fill="none"
+            stroke="#f5a300"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity=".34"
+            className="route-dashes"
+          />
+          <g className="destination-pin" transform="translate(1085 535)">
+            <circle r="24" fill="#f5a300" opacity=".13" />
+            <circle r="12" fill="#f5a300" opacity=".9" />
+            <circle r="4" fill="#0b2a35" />
+            <path d="M0 13v18" stroke="#f5a300" strokeWidth="3" strokeLinecap="round" />
+          </g>
+
+          {/* Road surface & moving lane markers */}
+          <path d="M0 682 Q360 655 720 682 T1440 682V800H0Z" fill="url(#roadGlow)" />
+          <path d="M0 716 Q360 690 720 716 T1440 716" fill="none" stroke="#8db7ba" strokeOpacity=".2" strokeWidth="2" />
+          <path d="M0 770H1440" stroke="#06191f" strokeOpacity=".5" strokeWidth="3" />
+          <g className="road-markers" fill="#f5a300" opacity=".55">
+            <rect x="80" y="744" width="74" height="5" rx="2.5" />
+            <rect x="300" y="744" width="74" height="5" rx="2.5" />
+            <rect x="520" y="744" width="74" height="5" rx="2.5" />
+            <rect x="740" y="744" width="74" height="5" rx="2.5" />
+            <rect x="960" y="744" width="74" height="5" rx="2.5" />
+            <rect x="1180" y="744" width="74" height="5" rx="2.5" />
+          </g>
+
+          {/* Animated Moving Taxi Cab */}
+          <g className="cab-drive">
+            <g transform="translate(0 674)">
+              <ellipse cx="82" cy="66" rx="88" ry="8" fill="#00131a" opacity=".35" />
+              <path
+                d="M8 43 19 25Q24 19 38 18L57 2Q62 -2 72 -2H112Q122 -2 130 8L145 25 161 31Q169 34 169 44V56H5V48Q5 44 8 43Z"
+                fill="#f5a300"
+              />
+              <path
+                d="M62 5H109Q116 5 121 12L132 25H43L58 8Q59 6 62 5Z"
+                fill="#0b2a35"
+                stroke="#f8c65d"
+                strokeWidth="2"
+              />
+              <path d="M87 6V25" stroke="#f8c65d" strokeWidth="2" />
+              <rect x="72" y="-12" width="31" height="10" rx="4" fill="#f5a300" />
+              <rect x="79" y="-18" width="17" height="7" rx="2" fill="#fff0bd" />
+              <path d="M12 42H162" stroke="#ffe2a0" strokeWidth="3" opacity=".8" />
+              <rect x="4" y="39" width="9" height="7" rx="2" fill="#fff4c7" />
+              <rect x="160" y="39" width="9" height="7" rx="2" fill="#ff6b45" />
+              <g fill="#071b22" stroke="#7d9a9d" strokeWidth="3">
+                <circle className="wheel-spin" cx="42" cy="56" r="13" />
+                <circle className="wheel-spin" cx="132" cy="56" r="13" />
+              </g>
+              <g fill="#d7e4e3">
+                <circle cx="42" cy="56" r="4" />
+                <circle cx="132" cy="56" r="4" />
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        {/* Hero Content Wrapper */}
+        <div className="relative z-10 max-w-[1240px] mx-auto px-6 pt-32 pb-24 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+          {/* Left Column: Headlines & Proof */}
+          <div>
+            <p className="inline-flex items-center gap-2 text-[14px] text-[#cfe3e4] mb-5 px-3.5 py-1.5 border border-[#3a7580]/50 rounded-full bg-[#0b2a35]/60 backdrop-blur-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#34d399] ping-dot" />
+              <span>Cabs on duty now in Murudeshwar</span>
+            </p>
+
+            <h1 className="font-serif font-extrabold text-[40px] sm:text-[56px] lg:text-[68px] leading-[1.04] tracking-[-0.02em] mb-5 text-white">
+              Doorstep cabs and<br />
+              temple-coast tours across<br />
+              <span className="text-[#f5a300]">coastal Karnataka</span>
+            </h1>
+
+            <p className="text-[17px] sm:text-[18px] text-[#cfe3e4] max-w-[34em] leading-relaxed mb-7 font-normal">
+              Airport transfers to Mangaluru, Goa and Bengaluru, pilgrimage circuits, and Netrani Island scuba trips, with the fare confirmed before you go.
+            </p>
+
+            <ul className="grid grid-cols-3 gap-3 sm:gap-8 justify-start list-none p-0 m-0">
+              <li className="flex flex-col text-[13px] sm:text-[14px] text-[#9fc3c8]">
+                <strong className="font-serif font-bold text-[22px] sm:text-[24px] text-white leading-tight">
+                  No surge
+                </strong>
+                <span>Same fare day or night</span>
+              </li>
+              <li className="flex flex-col text-[13px] sm:text-[14px] text-[#9fc3c8]">
+                <strong className="font-serif font-bold text-[22px] sm:text-[24px] text-white leading-tight">
+                  24/7
+                </strong>
+                <span>Pickup at your door</span>
+              </li>
+              <li className="flex flex-col text-[13px] sm:text-[14px] text-[#9fc3c8]">
+                <strong className="font-serif font-bold text-[22px] sm:text-[24px] text-white leading-tight">
+                  4.9/5
+                </strong>
+                <span>From 2,400+ guests</span>
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
 
-      {/* Welcome To Us Section */}
-      <section className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-16 max-w-4xl mx-auto"
+          {/* Right Column: Exact Interactive Booking Form Card */}
+          <form
+            id="book"
+            onSubmit={handleSubmit}
+            noValidate
+            className="bg-white text-[#0b2a35] rounded-[24px] p-6 sm:p-7 shadow-[0_30px_60px_-20px_rgba(0,19,26,0.6)] border border-[#d5e2e1]"
           >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs font-sans"
-            >
-              What We Offer
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl md:text-5xl font-black text-dark-950 mb-6 font-sans"
-            >
-              Welcome To Us
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="text-gray-500 max-w-2xl mx-auto leading-relaxed text-sm md:text-base"
-            >
-              We created our taxi to help you to find the most dependable and
-              highest quality taxi services, anytime and anywhere. All our
-              drivers are uniformed and fully licensed.
-            </motion.p>
-          </motion.div>
+            <h2 className="font-serif font-bold text-[22px] leading-tight mb-1 text-[#0b2a35]">
+              Check your fare
+            </h2>
+            <p className="text-[14px] text-[#5b6b70] mb-4">
+              All-inclusive quote. Tolls and driver charges included.
+            </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 divide-x-0 lg:divide-x lg:divide-gray-100">
-            {[
-              {
-                title: "Address Pickup",
-                icon: "mdi:map-marker-outline",
-                desc: "We always pick up our clients on time, 24/7 availability.",
-              },
-              {
-                title: "Airport Transfer",
-                icon: "mdi:airplane",
-                desc: "Shrinika Travels specialized in 24 hours airport transfer service.",
-              },
-              {
-                title: "Long Distance",
-                icon: "mdi:map-search-outline",
-                desc: "We offer you a long distance taxi service to anywhere.",
-              },
-              {
-                title: "Homestay & Rented House",
-                icon: "mdi:home-city-outline",
-                desc: "Comfortable homestays and fully furnished rented houses for families and groups.",
-              },
-            ].map((feature, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex flex-col items-center text-center px-6"
-              >
-                <div className="w-20 h-20 mb-6 text-primary-500 flex items-center justify-center">
-                  <img
-                    src={`https://api.iconify.design/${feature.icon.split(":")[0]}/${feature.icon.split(":")[1]}.svg?color=%23fac115`}
-                    alt={feature.title}
-                    className="w-16 h-16"
-                  />
-                </div>
-                <h3 className="text-2xl font-medium text-dark-950 mb-4">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed">
-                  {feature.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Benefits Section */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-20"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs font-sans"
+            {/* Trip Type Segmented Radio Toggle */}
+            <div
+              className="relative grid grid-cols-3 bg-[#f2f7f6] border border-[#d5e2e1] p-1 rounded-[14px] mb-4"
+              role="radiogroup"
+              aria-label="Trip type"
             >
-              Main Features
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl md:text-5xl font-black text-dark-950 font-sans"
-            >
-              Our Benefits
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-8 lg:gap-16 items-center">
-            {/* Left Features */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-16"
-            >
-              <div className="flex items-start text-right justify-end">
-                <div className="mr-6 max-w-[280px]">
-                  <h3 className="text-[22px] font-medium text-dark-950 mb-2">
-                    Transparent Quotes
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    Get customized quotes tailored to your exact route and
-                    travel requirements.
-                  </p>
-                </div>
-                <div className="w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center shrink-0">
-                  <Tag className="text-white w-5 h-5" />
-                </div>
-              </div>
-              <div className="flex items-start text-right justify-end">
-                <div className="mr-6 max-w-[280px]">
-                  <h3 className="text-[22px] font-medium text-dark-950 mb-2">
-                    No Hidden Charges
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    Clear and honest billing with complete peace of mind on
-                    every trip.
-                  </p>
-                </div>
-                <div className="w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center shrink-0">
-                  <CreditCard className="text-white w-5 h-5" />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Center Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-              className="relative flex justify-center w-full max-w-2xl mx-auto px-4"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80&w=800&h=500"
-                alt="Yellow Taxi"
-                className="w-full object-contain mix-blend-multiply flex-shrink-0"
+              <div
+                className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-[10px] bg-[#0b2a35] transition-transform duration-400 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{
-                  filter: "drop-shadow(0px 30px 40px rgba(0,0,0,0.15))",
+                  transform:
+                    tripType === "Airport transfer"
+                      ? "translateX(0%)"
+                      : tripType === "Outstation"
+                      ? "translateX(100%)"
+                      : "translateX(200%)",
                 }}
               />
-            </motion.div>
-
-            {/* Right Features */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-16"
-            >
-              <div className="flex items-start">
-                <div className="w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center shrink-0">
-                  <ThumbsUp className="text-white w-5 h-5" />
-                </div>
-                <div className="ml-6 max-w-[280px]">
-                  <h3 className="text-[22px] font-medium text-dark-950 mb-2">
-                    100% Pleasure
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    We have a lot of standing customers and high ratings.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center shrink-0">
-                  <Globe className="text-white w-5 h-5" />
-                </div>
-                <div className="ml-6 max-w-[280px]">
-                  <h3 className="text-[22px] font-medium text-dark-950 mb-2">
-                    Nationwide
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    Our application is the easiest way to book a taxi.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Choose Your Car */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-12"
-          >
-            <motion.h2
-              variants={fadeUp}
-              className="text-5xl font-sans font-black text-dark-950 tracking-tight"
-            >
-              Choose taxi
-            </motion.h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-4 mb-16"
-          >
-            {categories.map((cat) => (
               <button
-                key={cat.value}
-                onClick={() => setSelectedCategory(cat.value)}
-                className={`px-6 py-2 rounded-full text-xs font-bold tracking-widest uppercase transition-all ${
-                  selectedCategory === cat.value
-                    ? "bg-dark-950 text-white shadow-lg"
-                    : "bg-gray-100 text-dark-950 hover:bg-gray-200"
+                type="button"
+                onClick={() => setTripType("Airport transfer")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Airport transfer" ? "text-white" : "text-[#5b6b70] hover:text-[#0b2a35]"
                 }`}
               >
-                {cat.label}
+                Airport
               </button>
-            ))}
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence mode="popLayout">
-              {filteredVehicles.map((vehicle) => (
-                <motion.div
-                  key={vehicle.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white rounded-xl p-8 text-center border border-gray-100 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] relative transition-all hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.15)] flex flex-col items-center"
-                >
-                  <div className="h-44 mb-6 flex items-center justify-center w-full overflow-hidden rounded-lg bg-white">
-                    <img
-                      src={vehicle.images[0]}
-                      alt={vehicle.name}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-contain hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-
-                  <div className="w-16 h-16 bg-dark-950 rounded-full flex items-center justify-center mb-6 shadow-md border-4 border-white">
-                    <img
-                      src={vehicle.logo}
-                      alt="brand logo"
-                      referrerPolicy="no-referrer"
-                      className="w-8 h-8"
-                      style={{ filter: "invert(1)" }}
-                    />
-                  </div>
-
-                  <h3 className="text-xl font-black text-dark-950 mb-6">
-                    {vehicle.name}
-                  </h3>
-
-                  <div className="w-full space-y-4 mb-8 text-sm">
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-gray-500">Passengers:</span>
-                      <span className="font-bold text-dark-950">
-                        {vehicle.passengerCapacity} Seater
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-gray-500">Luggage:</span>
-                      <span className="font-bold text-dark-950">
-                        {vehicle.luggageCapacity} Bags
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-gray-500">Climate Control:</span>
-                      <span className="font-bold text-dark-950">
-                        {vehicle.hasAC ? "Full AC" : "Non-AC"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/get-a-cab?category=${vehicle.category}`}
-                    className="w-full mt-auto"
-                  >
-                    <Button
-                      variant="outline"
-                      className="w-full bg-gray-50 border-transparent text-dark-950 hover:bg-dark-950 hover:text-white transition-colors py-6 font-bold rounded-xl"
-                    >
-                      Book Taxi
-                    </Button>
-                  </Link>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex justify-center mt-16"
-          >
-            <Link href="/get-a-cab">
-              <Button
-                size="lg"
-                className="px-12 rounded-full font-bold uppercase tracking-widest text-dark-950 hover:bg-dark-950 hover:text-primary-500 transition-colors shadow-xl"
+              <button
+                type="button"
+                onClick={() => setTripType("Outstation")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Outstation" ? "text-white" : "text-[#5b6b70] hover:text-[#0b2a35]"
+                }`}
               >
-                View All Cabs
-              </Button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+                Outstation
+              </button>
+              <button
+                type="button"
+                onClick={() => setTripType("Local sightseeing")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Local sightseeing" ? "text-white" : "text-[#5b6b70] hover:text-[#0b2a35]"
+                }`}
+              >
+                Local trip
+              </button>
+            </div>
 
-      {/* Popular Outstation & Tourist Routes */}
-      <section className="py-24 bg-gray-50 border-t border-gray-100 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-primary-500 font-bold tracking-widest uppercase text-xs block mb-2">
-              POPULAR TRAVEL CORRIDORS
+            {/* Inputs Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Pickup Location */}
+              <div className="sm:col-span-2">
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Pickup location
+                </label>
+                <input
+                  type="text"
+                  value={fromLocation}
+                  onChange={(e) => {
+                    setFromLocation(e.target.value);
+                    if (errors.from) setErrors((prev) => ({ ...prev, from: false }));
+                  }}
+                  placeholder="Hotel, beach or landmark in Murudeshwar"
+                  className={`w-full h-12 rounded-[12px] border ${
+                    errors.from ? "border-[#e5484d] ring-1 ring-[#e5484d]" : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
+                />
+              </div>
+
+              {/* Drop Location with Quick Chips */}
+              <div className="sm:col-span-2">
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Drop location
+                </label>
+                <input
+                  type="text"
+                  value={toLocation}
+                  onChange={(e) => {
+                    setToLocation(e.target.value);
+                    if (errors.to) setErrors((prev) => ({ ...prev, to: false }));
+                  }}
+                  placeholder="City, airport or destination"
+                  className={`w-full h-12 rounded-[12px] border ${
+                    errors.to ? "border-[#e5484d] ring-1 ring-[#e5484d]" : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
+                />
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {["Mangaluru Airport", "Gokarna", "Goa", "Bengaluru", "Jog Falls"].map((dest) => (
+                    <button
+                      key={dest}
+                      type="button"
+                      onClick={() => handleChipClick(dest)}
+                      className="border border-[#d5e2e1] bg-transparent text-[#0b2a35] rounded-full px-3 py-1 text-[12px] font-medium hover:border-[#13606b] hover:bg-[#f2f7f6] hover:-translate-y-0.5 transition-all cursor-pointer"
+                    >
+                      {dest}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Date */}
+              <div>
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Date
+                </label>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                />
+              </div>
+
+              {/* Time */}
+              <div>
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Time
+                </label>
+                <input
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                />
+              </div>
+
+              {/* Cab Type */}
+              <div>
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Cab type
+                </label>
+                <select
+                  value={cabType}
+                  onChange={(e) => setCabType(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                >
+                  <option value="Sedan">Sedan (Dzire / Etios 4 Pax)</option>
+                  <option value="SUV">SUV (Ertiga 6 Pax)</option>
+                  <option value="Innova Crysta">Innova Crysta (7 Pax Luxury)</option>
+                  <option value="Tempo Traveller">Tempo Traveller (12-16 Pax)</option>
+                </select>
+              </div>
+
+              {/* Phone or WhatsApp */}
+              <div>
+                <label className="block text-[13px] font-semibold mb-1 text-[#5b6b70]">
+                  Phone or WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (errors.phone) setErrors((prev) => ({ ...prev, phone: false }));
+                  }}
+                  placeholder="10-digit number"
+                  inputMode="numeric"
+                  className={`w-full h-12 rounded-[12px] border ${
+                    errors.phone ? "border-[#e5484d] ring-1 ring-[#e5484d]" : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
+                />
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="btn-main w-full h-[54px] rounded-[12px] mt-4 text-[16px] sm:text-[17px] font-extrabold uppercase tracking-wide cursor-pointer flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-5 h-5 text-[#2a1c00]" />
+              <span>Get my fare on WhatsApp</span>
+            </button>
+
+            <p className="mt-3 text-[13px] text-[#5b6b70] text-center" role="status">
+              {statusMsg}
+            </p>
+          </form>
+        </div>
+      </div>
+
+      {/* 2. ROUTE TICKER MARQUEE RIBBON */}
+      <div className="bg-[#0b2a35] text-[#cfe3e4] overflow-hidden py-4 border-y border-[#2b6370]/40 flex whitespace-nowrap select-none">
+        <div className="flex gap-4 marquee-track shrink-0">
+          {[
+            "Murudeshwar → Gokarna (54 km)",
+            "Murudeshwar → Mangaluru Airport (IXE)",
+            "Murudeshwar → Udupi & Kollur Mookambika",
+            "Murudeshwar → Jog Falls & Honnavar",
+            "Murudeshwar → Goa (Dabolim / Mopa)",
+            "Murudeshwar → Bengaluru Express",
+            "Murudeshwar → Idagunji Ganapathi",
+            "Netrani Island Scuba & Watersports",
+          ].map((rt, i) => (
+            <span
+              key={i}
+              className="px-4 py-1.5 border border-[#2b6370] rounded-full text-[13px] font-medium tracking-wide bg-[#0b2a35]/60"
+            >
+              {rt}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">
-              Top Outstation & Taxi Routes
+          ))}
+        </div>
+        <div className="flex gap-4 marquee-track shrink-0" aria-hidden="true">
+          {[
+            "Murudeshwar → Gokarna (54 km)",
+            "Murudeshwar → Mangaluru Airport (IXE)",
+            "Murudeshwar → Udupi & Kollur Mookambika",
+            "Murudeshwar → Jog Falls & Honnavar",
+            "Murudeshwar → Goa (Dabolim / Mopa)",
+            "Murudeshwar → Bengaluru Express",
+            "Murudeshwar → Idagunji Ganapathi",
+            "Netrani Island Scuba & Watersports",
+          ].map((rt, i) => (
+            <span
+              key={`dup-${i}`}
+              className="px-4 py-1.5 border border-[#2b6370] rounded-full text-[13px] font-medium tracking-wide bg-[#0b2a35]/60"
+            >
+              {rt}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. CORE SERVICES (ENRICHED WITH REAL PHOTOGRAPHY) */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-24 pb-8" id="services">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
+              Verified Coastal Services
+            </span>
+            <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#0b2a35] mb-2">
+              Dependable travel across coastal Karnataka
             </h2>
-            <p className="text-gray-500 text-sm sm:text-base">
-              Reliable point-to-point and round-trip transfers across coastal Karnataka, Western Ghats, Goa, and Bengaluru with transparent fixed pricing.
+            <p className="text-[#5b6b70] max-w-[38em] text-[16px] leading-relaxed">
+              Clean air-conditioned fleet, experienced highway drivers, and clear advance quotes for every journey.
             </p>
           </div>
+          <Link
+            href="/services"
+            className="text-[14px] font-bold text-[#13606b] hover:text-[#f5a300] transition-colors flex items-center gap-1 shrink-0"
+          >
+            <span>View all services</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                from: "Murudeshwar",
-                to: "Gokarna",
-                distance: "54 km",
-                time: "~1 hr 15 mins",
-                price: "₹1,800",
-                desc: "Direct coastal highway transfer to Om Beach, Kudle Beach & Mahabaleshwar Temple.",
-              },
-              {
-                from: "Murudeshwar",
-                to: "Mangaluru Airport (IXE)",
-                distance: "155 km",
-                time: "~3 hrs 30 mins",
-                price: "₹3,800",
-                desc: "Punctual airport transfer with flight tracking and early-morning pickup availability.",
-              },
-              {
-                from: "Murudeshwar",
-                to: "Udupi / Manipal",
-                distance: "102 km",
-                time: "~2 hrs",
-                price: "₹2,500",
-                desc: "Travel comfortably to Sri Krishna Mutt, Malpe Beach, and Manipal University campus.",
-              },
-              {
-                from: "Murudeshwar",
-                to: "Jog Falls & Sirsi",
-                distance: "88 km",
-                time: "~2 hrs 10 mins",
-                price: "₹2,800",
-                desc: "Scenic Western Ghats road trip to India’s highest untiered waterfall and rainforests.",
-              },
-              {
-                from: "Murudeshwar",
-                to: "Goa (South / North / Mopa)",
-                distance: "190 km",
-                time: "~4 hrs",
-                price: "₹4,200",
-                desc: "Interstate highway ride to Canacona, Margao, Panaji, and North Goa beaches.",
-              },
-              {
-                from: "Murudeshwar",
-                to: "Bengaluru City / Airport",
-                distance: "480 km",
-                time: "~8 hrs",
-                price: "₹8,500",
-                desc: "Executive long-distance sedan or Innova Crysta ride with experienced highway driver.",
-              },
-            ].map((route, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              title: "Outstation Cabs",
+              desc: "Dedicated point-to-point and round trips to Gokarna, Udupi, Jog Falls, Goa, and Bengaluru.",
+              icon: Car,
+              image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800",
+              tag: "Doorstep Pickup",
+              link: "#packages",
+            },
+            {
+              title: "Airport Transfers",
+              desc: "24/7 flight-synchronized pickups and drops to Mangaluru (IXE), Goa (GOX), and Bengaluru (BLR).",
+              icon: Plane,
+              image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=800",
+              tag: "Flight Sync",
+              link: "/get-a-cab?service=airport",
+            },
+            {
+              title: "Temple Circuits",
+              desc: "Spiritual darshan tours covering Murudeshwar Shiva Temple, Idagunji, Kollur, and Udupi Krishna Mutt.",
+              icon: MapPin,
+              image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=800",
+              tag: "Devotee Favorite",
+              link: "#packages",
+            },
+            {
+              title: "Netrani Scuba & Sports",
+              desc: "PADI certified coral reef scuba diving, parasailing, jet skiing, and Arabian Sea boat rides.",
+              icon: Waves,
+              image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800",
+              tag: "PADI Certified",
+              link: "/services",
+            },
+          ].map((item, idx) => {
+            const Icon = item.icon;
+            return (
               <div
                 key={idx}
-                className="bg-white p-6 rounded-2xl border border-gray-200/80 hover:border-primary-500 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group relative p-5 rounded-[22px] bg-white border border-[#d5e2e1] hover:border-[#f5a300] hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-22px_rgba(11,42,53,0.35)] transition-all duration-400 ease-[cubic-bezier(.2,.8,.2,1)] flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3 text-xs font-bold text-gray-500">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-primary-500" />
-                      {route.time}
+                  {/* Real Scenic Photo Header */}
+                  <div className="relative h-44 w-full rounded-[16px] overflow-hidden bg-[#0b2a35] mb-4">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b2a35]/80 via-transparent to-transparent" />
+                    <span className="absolute top-2.5 right-2.5 text-[10px] font-bold bg-[#f5a300] text-[#2a1c00] px-2.5 py-0.5 rounded-full shadow-sm">
+                      {item.tag}
                     </span>
-                    <span>{route.distance}</span>
+                    <div className="absolute bottom-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/95 text-[#0b2a35] flex items-center justify-center shadow-md">
+                      <Icon className="w-5 h-5 text-[#f5a300]" />
+                    </div>
                   </div>
-                  <h3 className="font-serif font-bold text-xl text-dark-950 mb-2">
-                    {route.from} ➔ {route.to}
+
+                  <h3 className="font-serif font-bold text-[20px] mb-2 text-[#0b2a35] group-hover:text-[#13606b] transition-colors">
+                    {item.title}
                   </h3>
-                  <p className="text-gray-500 text-xs leading-relaxed mb-6">
-                    {route.desc}
+                  <p className="text-[14px] text-[#5b6b70] leading-relaxed mb-6">
+                    {item.desc}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[11px] text-gray-400 block font-medium">Starting from</span>
-                    <span className="text-lg font-serif font-bold text-primary-600">{route.price}</span>
-                  </div>
-                  <Link href={`/get-a-cab?pickup=${encodeURIComponent(route.from)}&drop=${encodeURIComponent(route.to)}`}>
-                    <Button size="sm" className="font-bold text-xs px-4 py-2">
-                      Book Route
-                    </Button>
-                  </Link>
-                </div>
+                <Link
+                  href={item.link}
+                  className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#13606b] group-hover:text-[#f5a300] transition-colors pt-2 border-t border-[#d5e2e1]/70"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. SANITIZED FLEET SHOWCASE */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8" id="fleet">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
+              Modern &amp; Sanitized Fleet
+            </span>
+            <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#0b2a35] mb-2">
+              Choose Your Ideal Cab
+            </h2>
+            <p className="text-[#5b6b70] text-[16px] max-w-[34em]">
+              Every vehicle in our fleet is air-conditioned, commercially licensed, fully insured, and cleaned prior to every pickup.
+            </p>
+          </div>
+
+          {/* Fleet Filter Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: "all", label: "All Fleet (5)" },
+              { id: "sedan", label: "Sedans (4 Pax)" },
+              { id: "ertiga", label: "Ertiga MPV (6+1 Pax)" },
+              { id: "innova", label: "Innova Crysta (7 Pax)" },
+              { id: "suv", label: "Executive SUV" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFleetFilter(tab.id)}
+                className={`px-4 py-2 rounded-full text-[13px] font-bold transition-all cursor-pointer ${
+                  fleetFilter === tab.id
+                    ? "bg-[#0b2a35] text-white shadow-sm"
+                    : "bg-white border border-[#d5e2e1] text-[#0b2a35] hover:border-[#13606b]"
+                }`}
+              >
+                {tab.label}
+              </button>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* Travel Packages & Highlights */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h2
-              variants={fadeUp}
-              className="text-5xl font-sans font-black text-dark-950 tracking-tight"
-            >
-              Flexible travel options
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-primary-500 rounded-xl p-10 shadow-lg"
-            >
-              <div className="flex items-center mb-8">
-                <img
-                  src="https://api.iconify.design/mdi/taxi.svg?color=%231a1a1a"
-                  alt="Taxi symbol"
-                  className="w-16 h-16 mr-6"
-                />
-                <div>
-                  <h3 className="text-3xl font-black text-dark-950 mb-2">
-                    Local & City Rides
-                  </h3>
-                  <p className="text-dark-900 font-medium">
-                    Convenient point-to-point & hourly <br />
-                    packages tailored for your schedule.
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-dark-950/10 pt-8 space-y-4 font-bold text-dark-950">
-                <div className="flex justify-between">
-                  <span>Availability:</span>
-                  <span>24/7 On-Demand</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Booking Type:</span>
-                  <span>Point-to-Point & Hourly</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Driver Verification:</span>
-                  <span>100% Licensed & Vetted</span>
-                </div>
-              </div>
-              <div className="mt-10 flex justify-center">
-                <Link href="/get-a-cab">
-                  <Button
-                    size="lg"
-                    className="px-10 rounded-full bg-dark-950 text-white hover:bg-dark-900 font-bold tracking-widest uppercase"
-                  >
-                    Order Taxi Now
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-primary-500 rounded-xl p-10 shadow-lg"
-            >
-              <div className="flex items-center mb-8">
-                <img
-                  src="https://api.iconify.design/mdi/taxi.svg?color=%231a1a1a"
-                  alt="Taxi symbol"
-                  className="w-16 h-16 mr-6"
-                />
-                <div>
-                  <h3 className="text-3xl font-black text-dark-950 mb-2">
-                    Outstation & Airport
-                  </h3>
-                  <p className="text-dark-900 font-medium">
-                    Comfortable long-distance trips <br />
-                    and punctual airport transfers.
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-dark-950/10 pt-8 space-y-4 font-bold text-dark-950">
-                <div className="flex justify-between">
-                  <span>Trip Options:</span>
-                  <span>One-Way & Round Trip</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Airport Transfers:</span>
-                  <span>Real-Time Flight Tracking</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Custom Packages:</span>
-                  <span>Multi-Day & Group Tours</span>
-                </div>
-              </div>
-              <div className="mt-10 flex justify-center">
-                <Link href="/get-a-cab">
-                  <Button
-                    size="lg"
-                    className="px-10 rounded-full bg-dark-950 text-white hover:bg-dark-900 font-bold tracking-widest uppercase"
-                  >
-                    Order Taxi Now
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Homestay & Rented House Featured Showcase */}
-      <section className="py-28 bg-dark-950 text-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-20"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-[0.25em] uppercase mb-3 text-xs font-sans"
-            >
-              featured accommodations
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl md:text-6xl font-serif font-bold text-white tracking-tight mb-6"
-            >
-              Homestay & Rented House Options
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="text-gray-300 max-w-2xl mx-auto text-sm md:text-lg leading-relaxed"
-            >
-              More than just rides—Shrinika Travels offers scenic family
-              homestays and fully furnished private rented houses so your travel
-              and stay are completely stress-free.
-            </motion.p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* Homestay Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.4 }}
-              className="bg-dark-900 rounded-2xl overflow-hidden shadow-2xl border border-gray-800 hover:border-primary-500 transition-all flex flex-col justify-between group"
+        {/* Vehicle Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayedVehicles.map((vehicle) => (
+            <div
+              key={vehicle.id}
+              className="bg-white rounded-[24px] border border-[#d5e2e1] p-6 hover:border-[#f5a300] hover:shadow-[0_20px_35px_-20px_rgba(11,42,53,0.25)] transition-all flex flex-col justify-between group"
             >
               <div>
-                <div className="relative h-72 overflow-hidden">
+                {/* Vehicle Image Container */}
+                <div className="h-48 w-full overflow-hidden rounded-[16px] bg-[#f2f7f6] p-4 mb-5 flex items-center justify-center border border-[#d5e2e1]/60">
                   <img
-                    src="/images/homestay_scenic_exterior_1791654079456.jpg"
-                    alt="Cozy Scenic Homestay"
+                    src={vehicle.images[0]}
+                    alt={vehicle.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-950/30 to-transparent" />
-                  <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-widest text-primary-500 block mb-1">
-                        Family & Couple Friendly · 2 & 3 BHK
-                      </span>
-                      <h3 className="text-3xl font-serif font-bold text-white">
-                        Scenic Cozy Homestay
-                      </h3>
-                    </div>
-                    <div className="w-12 h-12 rounded-xl bg-primary-500 text-dark-950 flex items-center justify-center shadow-lg shrink-0">
-                      <Home className="w-6 h-6" />
-                    </div>
+                </div>
+
+                {/* Capacity and AC Badges */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[12px] font-bold text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full">
+                    {vehicle.passengerCapacity} Passenger Seater
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#13606b] flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5 text-[#34d399]" />
+                    <span>Full AC</span>
+                  </span>
+                </div>
+
+                <h3 className="font-serif font-bold text-[22px] text-[#0b2a35] mb-2">
+                  {vehicle.name}
+                </h3>
+
+                <p className="text-[14px] text-[#5b6b70] leading-relaxed mb-5">
+                  {vehicle.description}
+                </p>
+
+                {/* Specs Pill Grid */}
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-[14px] bg-[#f2f7f6] border border-[#d5e2e1] mb-5 text-center text-[12px]">
+                  <div>
+                    <span className="text-[#5b6b70] block text-[10px] uppercase font-bold">Seats</span>
+                    <strong className="text-[#0b2a35] font-bold">{vehicle.passengerCapacity} Adults</strong>
+                  </div>
+                  <div className="border-x border-[#d5e2e1]">
+                    <span className="text-[#5b6b70] block text-[10px] uppercase font-bold">Luggage</span>
+                    <strong className="text-[#0b2a35] font-bold">{vehicle.luggageCapacity} Bags</strong>
+                  </div>
+                  <div>
+                    <span className="text-[#5b6b70] block text-[10px] uppercase font-bold">Climate</span>
+                    <strong className="text-[#0b2a35] font-bold">Dual AC</strong>
                   </div>
                 </div>
 
-                <div className="p-8">
-                  {/* Secondary Interior Preview Strip */}
-                  <div className="flex items-center gap-4 mb-6 p-3 rounded-xl bg-dark-950/80 border border-gray-800">
-                    <img
-                      src="/images/homestay_cozy_bedroom_1791654092190.jpg"
-                      alt="Homestay Bedroom Interior"
-                      referrerPolicy="no-referrer"
-                      className="w-20 h-14 rounded-lg object-cover shrink-0"
-                    />
-                    <div className="text-xs">
-                      <span className="text-primary-500 font-bold block mb-0.5">
-                        Warm Boutique Interiors
-                      </span>
-                      <span className="text-gray-400">
-                        Hygienic bedrooms with valley views, balcony seating &
-                        homemade meals.
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-6">
-                    Experience authentic local hospitality with peaceful
-                    surroundings, spotless rooms, and optional home-cooked
-                    food—ideal for weekend getaways, family vacations, and
-                    tourists.
-                  </p>
-
-                  <div className="space-y-3 border-t border-gray-800 pt-6 mb-4 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Room Options:</span>
-                      <span className="font-bold text-white">
-                        Deluxe Rooms / 2 & 3 BHK
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Amenities:</span>
-                      <span className="font-bold text-white">
-                        Wi-Fi, AC, Hot Water & Parking
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Travel Combo:</span>
-                      <span className="font-bold text-primary-500">
-                        Cab Pickup + Sightseeing Included
-                      </span>
-                    </div>
-                  </div>
+                {/* Key Features Chips */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {vehicle.features.map((feat, fIdx) => (
+                    <span
+                      key={fIdx}
+                      className="text-[11px] font-medium text-[#0b2a35] bg-white border border-[#d5e2e1] px-2.5 py-0.5 rounded-full"
+                    >
+                      ✓ {feat}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              <div className="px-8 pb-8 flex flex-col sm:flex-row gap-4">
-                <Link href="/get-a-cab?category=homestay" className="flex-1">
-                  <Button className="w-full py-4 font-bold rounded-xl whitespace-nowrap">
-                    Book Homestay
-                  </Button>
-                </Link>
-                <Link href="/services" className="flex-1">
-                  <Button
-                    variant="outline"
-                    className="w-full py-4 font-bold rounded-xl border-gray-700 text-white hover:bg-white hover:text-dark-950 whitespace-nowrap"
-                  >
-                    View Details
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Rented House Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="bg-dark-900 rounded-2xl overflow-hidden shadow-2xl border border-gray-800 hover:border-primary-500 transition-all flex flex-col justify-between group"
-            >
-              <div>
-                <div className="relative h-72 overflow-hidden">
-                  <img
-                    src="/images/rented_house_villa_exterior_1791654105127.jpg"
-                    alt="Independent Private Rented House"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-950/30 to-transparent" />
-                  <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-widest text-primary-500 block mb-1">
-                        Short & Long Stays · Full Privacy
-                      </span>
-                      <h3 className="text-3xl font-serif font-bold text-white">
-                        Private Rented House
-                      </h3>
-                    </div>
-                    <div className="w-12 h-12 rounded-xl bg-primary-500 text-dark-950 flex items-center justify-center shadow-lg shrink-0">
-                      <Key className="w-6 h-6" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-8">
-                  {/* Secondary Interior Preview Strip */}
-                  <div className="flex items-center gap-4 mb-6 p-3 rounded-xl bg-dark-950/80 border border-gray-800">
-                    <img
-                      src="/images/rented_house_living_kitchen_1791654114319.jpg"
-                      alt="Rented House Living Room and Kitchen"
-                      referrerPolicy="no-referrer"
-                      className="w-20 h-14 rounded-lg object-cover shrink-0"
-                    />
-                    <div className="text-xs">
-                      <span className="text-primary-500 font-bold block mb-0.5">
-                        Spacious Living & Modular Kitchen
-                      </span>
-                      <span className="text-gray-400">
-                        Fully furnished halls, dining area, private lawn &
-                        dedicated car parking.
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-6">
-                    Spacious, fully furnished independent houses for families,
-                    corporate guests, and groups who want total privacy, a
-                    private kitchen, and a home-away-from-home experience.
-                  </p>
-
-                  <div className="space-y-3 border-t border-gray-800 pt-6 mb-4 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Property Types:</span>
-                      <span className="font-bold text-white">
-                        1 BHK, 2 BHK & Independent Villa
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Facilities:</span>
-                      <span className="font-bold text-white">
-                        Full Kitchen, Living Hall & Parking
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Booking Duration:</span>
-                      <span className="font-bold text-primary-500">
-                        Daily, Weekly & Monthly Stays
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-8 pb-8 flex flex-col sm:flex-row gap-4">
+              {/* Action Buttons */}
+              <div className="pt-4 border-t border-[#d5e2e1] flex items-center gap-2.5">
                 <Link
-                  href="/get-a-cab?category=rented-house"
+                  href={`/get-a-cab?category=${vehicle.category}`}
                   className="flex-1"
                 >
-                  <Button className="w-full py-4 font-bold rounded-xl whitespace-nowrap">
-                    Book Rented House
-                  </Button>
+                  <button className="w-full py-3 rounded-[12px] btn-main text-[13px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer">
+                    <Car className="w-4 h-4 text-[#2a1c00]" />
+                    <span>Book Taxi &rarr;</span>
+                  </button>
                 </Link>
-                <Link href="/services" className="flex-1">
-                  <Button
-                    variant="outline"
-                    className="w-full py-4 font-bold rounded-xl border-gray-700 text-white hover:bg-white hover:text-dark-950 whitespace-nowrap"
-                  >
-                    View Details
-                  </Button>
-                </Link>
+                <a
+                  href={`https://wa.me/917353837847?text=${encodeURIComponent(
+                    `Hi Shrinika Travels, I would like to check availability and rate for ${vehicle.name}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] hover:border-[#13606b] hover:bg-white transition-colors cursor-pointer"
+                  title="WhatsApp Vehicle Inquiry"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#34d399]" />
+                </a>
               </div>
-            </motion.div>
+            </div>
+          ))}
+        </div>
+
+        {/* Large Group / Tempo Traveller Notice */}
+        <div className="mt-8 p-6 rounded-[20px] bg-white border border-[#d5e2e1] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-[14px] bg-[#0b2a35] text-[#f5a300] flex items-center justify-center shrink-0">
+              <Car className="w-6 h-6" />
+            </div>
+            <div>
+              <strong className="block font-serif font-bold text-[18px] text-[#0b2a35]">
+                Need a 12 to 26 Seater Tempo Traveller or Mini-Bus?
+              </strong>
+              <p className="text-[14px] text-[#5b6b70] m-0">
+                Traveling with a large family or temple pilgrimage group? We arrange customized Tempo Travellers with pushback seats.
+              </p>
+            </div>
           </div>
+          <a
+            href="https://wa.me/917353837847?text=Hi%20Shrinika%20Travels,%20I%20am%20looking%20for%20a%20Tempo%20Traveller%20/%20Mini-Bus%20for%20a%20group%20trip."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn rounded-[12px] px-5 py-2.5 text-[13px] font-bold border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] hover:border-[#13606b] shrink-0"
+          >
+            Inquire Group Vehicle &rarr;
+          </a>
         </div>
       </section>
 
-      {/* Numbers Speak */}
-      <section className="py-24 bg-gray-50 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.div
-              variants={fadeUp}
-              className="w-2 h-2 bg-primary-500 rounded-full mx-auto mb-4"
-            />
-            <motion.h4
-              variants={fadeUp}
-              className="text-gray-500 font-bold mb-2 text-sm uppercase tracking-widest"
-            >
-              Our fun facts
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-5xl font-sans font-black text-dark-950 tracking-tight"
-            >
-              Numbers speak
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* 5. TOP OUTSTATION & SIGHTSEEING PACKAGES */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-20 pb-8" id="packages">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] mb-2 text-[#0b2a35]">
+              Popular Outstation Tour Packages
+            </h2>
+            <p className="text-[#5b6b70] text-[16px] max-w-[34em]">
+              Fixed, all-inclusive packages covering fuel, driver beta, and temple waiting time with no hidden fees.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
             {[
-              { num: "8700", label: "KM Driven", icon: "mdi:speedometer" },
-              {
-                num: "4978",
-                label: "People Dropped",
-                icon: "mdi:account-group",
-              },
-              { num: "800", label: "Taxis & Drivers", icon: "mdi:taxi" },
-              {
-                num: "2480",
-                label: "Happy People",
-                icon: "mdi:emoticon-happy-outline",
-              },
-            ].map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-xl py-12 px-8 text-center shadow-sm hover:shadow-md transition-shadow"
+              { id: "all", label: "All Packages" },
+              { id: "pilgrimage", label: "Temple Circuits" },
+              { id: "coastal", label: "Coastal & Beaches" },
+              { id: "nature", label: "Nature & Waterfalls" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-1.5 rounded-full text-[13px] font-bold transition-all cursor-pointer ${
+                  activeTab === tab.id
+                    ? "bg-[#0b2a35] text-white shadow-sm"
+                    : "bg-white border border-[#d5e2e1] text-[#0b2a35] hover:border-[#13606b]"
+                }`}
               >
-                <div className="flex justify-center mb-6">
-                  <div className="w-16 h-16 flex items-center justify-center text-primary-500 bg-transparent">
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {[
+            {
+              id: "gokarna",
+              cat: "coastal",
+              route: "Murudeshwar ➔ Gokarna",
+              title: "Gokarna Beach & Temple Day Tour",
+              stats: "54 km · ~1 hr 15 mins · Same-day return or drop",
+              image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80&w=800",
+              stops: [
+                "Idagunji Sri Vinayaka Temple (Historic 1500+ yr Ganapathi Darshan)",
+                "Mirjan Fort (16th-century historic laterite citadel with moats)",
+                "Gokarna Mahabaleshwar Temple (Sacred Atmalinga shrine)",
+                "Om Beach & Kudle Beach (Scenic rocks, cafes & ocean sunset)",
+              ],
+            },
+            {
+              id: "udupi",
+              cat: "pilgrimage",
+              route: "Murudeshwar ➔ Udupi & Kollur",
+              title: "Udupi Krishna Mutt & Kollur Mookambika Circuit",
+              stats: "102 km · ~2 hrs · Dedicated darshan waiting included",
+              image: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&q=80&w=800",
+              stops: [
+                "Maravanthe Beach Drive (Arabian Sea on right, Souparnika river on left)",
+                "Kollur Mookambika Temple (Kodachadri Western Ghats valley)",
+                "Udupi Sri Krishna Mutt & Kanakana Kindi Darshan",
+                "Malpe Beach & Sea Walk (Optional boat to St. Mary’s Island)",
+              ],
+            },
+            {
+              id: "jogfalls",
+              cat: "nature",
+              route: "Murudeshwar ➔ Jog Falls & Honnavar",
+              title: "Jog Falls & Sharavathi Backwaters Adventure",
+              stats: "88 km · ~2 hrs 10 mins · Misty Western Ghats excursion",
+              image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&q=80&w=800",
+              stops: [
+                "Honnavar Sharavathi River Boating & Mangrove Boardwalk",
+                "Apsarakonda Waterfall & Hilltop Sea View Garden",
+                "Jog Falls Viewpoints (Raja, Roarer, Rocket & Rani cascades)",
+                "Scenic rainforest ghat roads with roadside tender coconut pauses",
+              ],
+            },
+            {
+              id: "mangaluru",
+              cat: "pilgrimage",
+              route: "Murudeshwar ➔ Mangaluru Airport (IXE)",
+              title: "Mangaluru Express & Airport Flight Sync",
+              stats: "155 km · ~3 hrs 30 mins · 24/7 door-to-door corridor",
+              image: "https://images.unsplash.com/photo-1508873696983-2df5293cb395?auto=format&fit=crop&q=80&w=800",
+              stops: [
+                "Live flight status tracking — driver waits if flight is rescheduled",
+                "Kateel Sri Durgaparameshwari Temple (Optional devotee stopover)",
+                "4-lane NH-66 coastal highway driving with spacious luggage boot",
+                "Doorstep drop to terminal departure gates or city hotels",
+              ],
+            },
+          ]
+            .filter((p) => activeTab === "all" || p.cat === activeTab)
+            .map((pkg) => (
+              <div
+                key={pkg.id}
+                className="rounded-[24px] bg-white border border-[#d5e2e1] hover:border-[#f5a300] hover:shadow-[0_20px_35px_-20px_rgba(11,42,53,0.2)] transition-all flex flex-col justify-between overflow-hidden group"
+              >
+                <div>
+                  {/* Real Destination Photo Banner */}
+                  <div className="relative h-48 w-full overflow-hidden bg-[#0b2a35]">
                     <img
-                      src={`https://api.iconify.design/${stat.icon.split(":")[0]}/${stat.icon.split(":")[1]}.svg?color=%23fac115`}
-                      alt={stat.label}
-                      className="w-full h-full"
+                      src={pkg.image}
+                      alt={pkg.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b2a35]/85 via-[#0b2a35]/25 to-transparent" />
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-white bg-[#0b2a35]/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                        {pkg.route}
+                      </span>
+                      <span className="text-[11px] font-medium text-white bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full">
+                        {pkg.stats.split('·')[0]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-7 pb-2">
+                    <h3 className="font-serif font-bold text-[22px] sm:text-[24px] text-[#0b2a35] mb-4">
+                      {pkg.title}
+                    </h3>
+                    <div className="space-y-2 mb-6">
+                      <span className="block text-[12px] font-bold uppercase tracking-wider text-[#5b6b70]">
+                        Key Sightseeing Stops:
+                      </span>
+                      {pkg.stops.map((st, i) => (
+                        <div key={i} className="flex items-start gap-2 text-[14px] text-[#0b2a35]">
+                          <span className="w-4 h-4 rounded-full bg-[#f5a300] text-[#2a1c00] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                            {i + 1}
+                          </span>
+                          <span>{st}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                <h3 className="text-5xl font-black text-dark-950 mb-4">
-                  {stat.num}
-                </h3>
-                <p className="text-gray-500 text-sm font-medium">
-                  {stat.label}
-                </p>
-              </motion.div>
+
+                <div className="p-6 sm:p-7 pt-4 border-t border-[#d5e2e1] flex items-center justify-between gap-3 bg-[#f2f7f6]/40">
+                  <span className="text-[13px] font-bold text-[#13606b]">
+                    Best Quote on Request
+                  </span>
+                  <a
+                    href={`https://wa.me/917353837847?text=${encodeURIComponent(
+                      `Hi Shrinika Travels, I’d like a fare for the "${pkg.title}" package.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-main rounded-[10px] px-4 py-2 text-[13px] font-bold inline-flex items-center gap-1.5"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Inquire on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
             ))}
-          </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=2000"
-            alt="Passengers background"
-            className="w-full h-full object-cover object-center parallax-bg"
-          />
-          <div className="absolute inset-0 bg-dark-950/80" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="relative"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-widest uppercase mb-2 text-sm"
-            >
-              Clients About Us
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl font-serif font-bold text-white mb-16"
-            >
-              Testimonials
-            </motion.h2>
-
-            <motion.div
-              variants={fadeUp}
-              className="bg-dark-900/40 backdrop-blur-md p-8 md:p-12 rounded-2xl relative mt-8 border border-gray-800/50 shadow-2xl"
-            >
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center shadow-lg shadow-primary-500/40">
-                <span className="text-dark-950 text-5xl font-serif leading-none italic block mt-6">
-                  "
-                </span>
-              </div>
-
-              <p className="text-white text-lg md:text-xl leading-relaxed italic mb-8 mt-6">
-                "We used your taxi service for the first time after seeing good
-                reports online. Very efficient, and smart driver with a very
-                clean vehicle. We want to say a big thank you for excellent
-                service and we would definitely recommend to friends and family
-                and use your service again."
-              </p>
-
-              <h4 className="text-primary-500 font-bold tracking-widest uppercase mb-1 text-sm">
-                Shelby Blake, New York
-              </h4>
-
-              <div className="flex justify-center space-x-3 mt-8">
-                <div className="w-3 h-3 rounded-full border-2 border-primary-500 bg-transparent cursor-pointer"></div>
-                <div className="w-3 h-3 rounded-full bg-primary-500 cursor-pointer"></div>
-                <div className="w-3 h-3 rounded-full bg-primary-500 opacity-50 hover:opacity-100 transition-opacity cursor-pointer"></div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Call to Action Section (Rewards) */}
-      <section className="bg-white overflow-hidden">
-        <div className="flex flex-col md:flex-row">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full md:w-1/2 h-[50vh] md:h-[600px] relative"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&q=80&w=1000"
-              alt="Passenger in car"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-gray-50 text-left"
-          >
-            <h4 className="text-primary-500 font-bold tracking-widest uppercase mb-2 text-sm">
-              Rewards As You Travel
-            </h4>
-            <h2 className="text-4xl font-serif font-bold text-dark-950 mb-6">
-              Get Your Rewards
+      {/* 6. COASTAL HOMESTAYS & RENTED HOUSES SPOTLIGHT */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+        <div className="rounded-[28px] bg-white border border-[#d5e2e1] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
+          <div className="lg:col-span-7">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-3">
+              Accommodation in Murudeshwar
+            </span>
+            <h2 className="font-serif font-extrabold text-[30px] sm:text-[40px] leading-tight text-[#0b2a35] mb-4">
+              Beachside Homestays &amp; Private Furnished Villas
             </h2>
-            <p className="text-gray-500 leading-relaxed mb-8 text-lg">
-              Shrinika Travels service helps you to find the highest quality
-              taxi services anytime. Our drivers are uniformed, fully licensed
-              and the office staff is trained to the highest standards. We can
-              help you to save time and money.
+            <p className="text-[16px] text-[#5b6b70] leading-relaxed mb-6">
+              Experience authentic coastal hospitality just a short stroll from Murudeshwar beach. Fully furnished stays perfect for families, couples, and devotees.
             </p>
-            <div>
-              <Link href="/about">
-                <Button
-                  size="lg"
-                  className="px-10 rounded-full shadow-lg shadow-primary-500/30"
-                >
-                  Learn More About Us
-                </Button>
-              </Link>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+              <div className="flex items-center gap-2.5 text-[14px] font-semibold text-[#0b2a35] bg-[#f2f7f6] p-3 rounded-[12px] border border-[#d5e2e1]">
+                <Car className="w-4 h-4 text-[#f5a300] shrink-0" />
+                <span>Free Railway Station Pickup &amp; Drop</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-[14px] font-semibold text-[#0b2a35] bg-[#f2f7f6] p-3 rounded-[12px] border border-[#d5e2e1]">
+                <Utensils className="w-4 h-4 text-[#f5a300] shrink-0" />
+                <span>Authentic Karavali Home-Cooked Meals</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-[14px] font-semibold text-[#0b2a35] bg-[#f2f7f6] p-3 rounded-[12px] border border-[#d5e2e1]">
+                <Key className="w-4 h-4 text-[#f5a300] shrink-0" />
+                <span>Self-Cooking Kitchen &amp; Vessels Provided</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-[14px] font-semibold text-[#0b2a35] bg-[#f2f7f6] p-3 rounded-[12px] border border-[#d5e2e1]">
+                <Waves className="w-4 h-4 text-[#f5a300] shrink-0" />
+                <span>Walking Distance to Peaceful Beach</span>
+              </div>
             </div>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* FAQ Section */}
-      <section className="py-24 bg-gray-50 relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs font-sans"
-            >
-              Find Your Answers
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl md:text-5xl font-black text-dark-950 font-sans"
-            >
-              Frequently Asked Questions
-            </motion.h2>
-          </motion.div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "How do I book a taxi in advance?",
-                a: "You can easily book a taxi in advance using our online booking form or by calling our customer service. Just specify your pickup time and date.",
-              },
-              {
-                q: "Do you offer airport transportations?",
-                a: "Yes, we provide 24/7 airport transfer services. Our drivers monitor flight arrivals to ensure timely pickups.",
-              },
-              {
-                q: "How is the trip fare calculated?",
-                a: "Fares vary depending on your route, distance, vehicle category, and trip duration. Contact us or submit a booking request for a personalized quote.",
-              },
-              {
-                q: "Do you also provide Homestay and Rented House bookings?",
-                a: "Yes! Along with taxi services, we offer comfortable Homestays and fully furnished Rented Houses for short and long stays. You can book them directly online or call us.",
-              },
-              {
-                q: "What payment methods do you accept?",
-                a: "We accept all major credit/debit cards, UPI, mobile wallets, and cash for your convenience.",
-              },
-            ].map((faq, i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:border-primary-500 transition-colors"
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/homestays"
+                className="btn-main rounded-[12px] px-6 py-3 text-[14px] font-bold uppercase tracking-wider"
               >
-                <details className="group">
-                  <summary className="flex justify-between items-center font-bold font-sans cursor-pointer list-none text-dark-950">
-                    <span className="text-lg">{faq.q}</span>
-                    <span className="transition-transform group-open:rotate-180 bg-primary-50 text-primary-500 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xl">
-                      +
-                    </span>
-                  </summary>
-                  <p className="text-gray-500 mt-4 leading-relaxed tracking-wide text-sm">
-                    {faq.a}
-                  </p>
-                </details>
-              </motion.div>
-            ))}
+                View Homestays &amp; Rented Houses &rarr;
+              </Link>
+              <a
+                href="https://wa.me/917353837847?text=Hi%20Shrinika%20Travels,%20I%20am%20interested%20in%20staying%20at%20your%20Homestay%20/%20Rented%20House%20in%20Murudeshwar."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn rounded-[12px] px-5 py-3 text-[14px] font-bold border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] hover:border-[#13606b]"
+              >
+                <MessageCircle className="w-4 h-4 text-[#34d399]" />
+                <span>Inquire on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 h-[320px] rounded-[20px] overflow-hidden bg-[#0b2a35] relative">
+            <img
+              src="/images/homestay_scenic_exterior_1791654079456.jpg"
+              alt="Murudeshwar Scenic Family Homestay"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b2a35]/80 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white">
+              <span className="text-[11px] font-bold uppercase tracking-wider bg-[#f5a300] text-[#2a1c00] px-2.5 py-0.5 rounded-full">
+                100% Private &amp; Peaceful
+              </span>
+              <p className="text-[13px] text-[#cfe3e4] mt-1 font-medium">
+                Murudeshwar Coastal Corridor, Karnataka
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-primary-500 font-bold tracking-widest uppercase mb-2 text-sm"
-            >
-              How Can We Help You?
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl font-serif font-bold text-dark-950"
-            >
-              Have a Questions?
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="text-gray-500 mt-4 max-w-2xl mx-auto"
-            >
-              If you have any comments, suggestions or questions, please do not
-              hesitate to contact us. Our high-quality office staff will help
-              you and answer all your questions.
-            </motion.p>
-          </motion.div>
+      {/* 7. ADVENTURE & WATERSPORTS ACTIVITIES */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+        <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] mb-2 text-[#0b2a35]">
+          Coastal Adventures &amp; Bike Rentals
+        </h2>
+        <p className="text-[#5b6b70] text-[16px] mb-8">
+          Pre-book verified scuba guides and self-drive rentals directly through our Murudeshwar travel desk.
+        </p>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16 text-center border-b border-gray-100 pb-16"
-          >
-            <motion.div
-              variants={fadeUp}
-              className="flex flex-col items-center group"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              title: "Netrani Scuba Diving",
+              desc: "PADI certified diving at Netrani Island with speedboat transit, 4K underwater media, and zero swimming requirement.",
+              badge: "Most Popular",
+              img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800",
+            },
+            {
+              title: "Beach Watersports",
+              desc: "Parasailing over the Arabian Sea, jet skiing, banana rides, and bumper rides right on Murudeshwar main beach.",
+              badge: "High Adrenaline",
+              img: "https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&q=80&w=800",
+            },
+            {
+              title: "Bike & Scooter Rental",
+              desc: "Clean Honda Activas and Royal Enfield bikes delivered right to your hotel or homestay doorstep with helmets.",
+              badge: "Doorstep Delivery",
+              img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=800",
+            },
+            {
+              title: "Sunset Boat Cruise",
+              desc: "Relaxing evening boat cruise with dolphin spotting and panoramic views of the towering Lord Shiva statue from the sea.",
+              badge: "Scenic Cruise",
+              img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=800",
+            },
+          ].map((act, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-[22px] border border-[#d5e2e1] overflow-hidden flex flex-col justify-between hover:border-[#f5a300] hover:-translate-y-1 transition-all"
             >
-              <div className="w-16 h-16 rounded-full bg-primary-50 text-primary-500 group-hover:bg-primary-500 group-hover:text-white transition-colors flex items-center justify-center mb-6 shadow-sm">
-                <MapPin className="w-8 h-8 transition-colors" />
+              <div>
+                <div className="h-44 w-full relative overflow-hidden bg-[#0b2a35]">
+                  <img src={act.img} alt={act.title} className="w-full h-full object-cover" />
+                  <span className="absolute top-3 right-3 text-[10px] font-bold bg-[#f5a300] text-[#2a1c00] px-2.5 py-0.5 rounded-full shadow-sm">
+                    {act.badge}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="font-serif font-bold text-[18px] text-[#0b2a35] mb-2">
+                    {act.title}
+                  </h3>
+                  <p className="text-[14px] text-[#5b6b70] leading-relaxed">
+                    {act.desc}
+                  </p>
+                </div>
               </div>
-              <h4 className="font-bold text-dark-950 uppercase tracking-widest mb-2 text-sm">
-                Our Address
-              </h4>
-              <p className="text-gray-500">
-                Murudeshwar Temple Road,
-                <br />
-                Karnataka 581350
-              </p>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              className="flex flex-col items-center group"
-            >
-              <div className="w-16 h-16 rounded-full bg-primary-50 text-primary-500 group-hover:bg-primary-500 group-hover:text-white transition-colors flex items-center justify-center mb-6 shadow-sm">
-                <Phone className="w-8 h-8 transition-colors" />
+              <div className="p-5 pt-0">
+                <a
+                  href={`https://wa.me/917353837847?text=${encodeURIComponent(
+                    `Hi Shrinika Travels, I would like to inquire about "${act.title}".`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost text-[#0b2a35] border-[#d5e2e1] hover:bg-[#f2f7f6] w-full py-2.5 rounded-[10px] text-[13px] font-bold flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#34d399]" />
+                  <span>Inquire Activity</span>
+                </a>
               </div>
-              <h4 className="font-bold text-dark-950 uppercase tracking-widest mb-2 text-sm">
-                Our Phones
-              </h4>
-              <p className="text-gray-500">
-                <a
-                  href="tel:7353837847"
-                  className="hover:text-primary-500 transition-colors"
-                >
-                  +91 7353837847
-                </a>
-                <br />
-                <a
-                  href="tel:7204948389"
-                  className="hover:text-primary-500 transition-colors"
-                >
-                  +91 7204948389
-                </a>
-              </p>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              className="flex flex-col items-center group"
-            >
-              <div className="w-16 h-16 rounded-full bg-primary-50 text-primary-500 group-hover:bg-primary-500 group-hover:text-white transition-colors flex items-center justify-center mb-6 shadow-sm">
-                <Mail className="w-8 h-8 transition-colors" />
-              </div>
-              <h4 className="font-bold text-dark-950 uppercase tracking-widest mb-2 text-sm">
-                Our Mail
-              </h4>
-              <p className="text-gray-500">
-                <a
-                  href="mailto:shrinikatravels8898@gmail.com"
-                  className="hover:text-primary-500 transition-colors"
-                >
-                  shrinikatravels8898@gmail.com
-                </a>
-              </p>
-            </motion.div>
-          </motion.div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Call Now CTA Section */}
-      <section className="py-24 bg-primary-500 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
-            <motion.h4
-              variants={fadeUp}
-              className="text-dark-950 font-bold mb-4 font-sans tracking-wide"
+      {/* 8. PROOF & REVIEWS */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+        <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] mb-2 text-[#0b2a35]">
+          What travelers say
+        </h2>
+        <p className="text-[#5b6b70] text-[16px] mb-8">
+          Trusted by over 2,400+ families, devotees, and corporate travelers across India.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              name: "Raghavendra Rao",
+              from: "Bengaluru, Karnataka",
+              text: "Booked an Innova Crysta for our family pilgrimage. The vehicle was spotless, AC worked flawlessly, and the driver was extremely polite and patient with my senior-citizen parents at temple darshans.",
+              trip: "Murudeshwar → Gokarna & Idagunji",
+            },
+            {
+              name: "Pooja & Sameer Deshmukh",
+              from: "Pune, Maharashtra",
+              text: "Shrinika Travels organized our Netrani Island scuba diving and provided a comfortable Innova drop to North Goa. Everything was flawlessly organized and on time. Best travel team in Murudeshwar!",
+              trip: "Netrani Scuba & Goa Highway Drop",
+            },
+            {
+              name: "Dr. Arvind Hegde",
+              from: "Mangaluru, Karnataka",
+              text: "I travel regularly between Mangaluru Airport and Murudeshwar. Shrinika Travels has never missed a pickup, even for 3:30 AM flights. Highly recommended for airport transfers.",
+              trip: "Mangaluru Airport (IXE) ↔ Murudeshwar",
+            },
+          ].map((rev, idx) => (
+            <div
+              key={idx}
+              className="p-7 rounded-[22px] bg-white border border-[#d5e2e1] flex flex-col justify-between"
             >
-              Call 24 hour service available
-            </motion.h4>
-            <motion.h2
-              variants={fadeUp}
-              className="text-5xl md:text-6xl lg:text-7xl font-sans font-black text-dark-950 mb-12 tracking-tight leading-tight"
-            >
-              Call now and book <br />
-              our taxi for your next ride
-            </motion.h2>
-            <motion.div variants={fadeUp} className="mt-8 flex justify-center">
-              <Link href="/get-a-cab">
-                <Button
-                  size="lg"
-                  className="px-10 py-8 rounded-full bg-dark-950 text-white hover:bg-dark-900 font-bold tracking-widest uppercase transition-all shadow-xl text-sm border-transparent hover:border-transparent"
-                >
-                  Choose Your Taxi
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
+              <div>
+                <div className="flex items-center gap-1 text-[#f5a300] mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-[#f5a300]" />
+                  ))}
+                </div>
+                <span className="text-[12px] font-bold text-[#13606b] uppercase tracking-wider block mb-2">
+                  {rev.trip}
+                </span>
+                <p className="text-[14px] text-[#5b6b70] leading-relaxed italic mb-6">
+                  "{rev.text}"
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[#d5e2e1]">
+                <strong className="block text-[15px] text-[#0b2a35] font-bold">
+                  {rev.name}
+                </strong>
+                <span className="text-[12px] text-[#5b6b70]">{rev.from}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
+
+      {/* 9. MASTER FREQUENTLY ASKED QUESTIONS */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8" id="faq">
+        <div className="text-center mb-12">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
+            Clear Answers &amp; Booking Help
+          </span>
+          <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#0b2a35] mb-2">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-[#5b6b70] text-[16px] max-w-[34em] mx-auto">
+            Everything you need to know about taxi billing, railway station pickups, airport runs, and coastal stays.
+          </p>
+        </div>
+
+        <div className="max-w-4xl mx-auto space-y-3.5">
+          {HOME_FAQS.map((faq, index) => {
+            const isOpen = openFaq === index;
+            return (
+              <div
+                key={index}
+                className="bg-white rounded-[20px] border border-[#d5e2e1] overflow-hidden shadow-sm transition-all"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : index)}
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-serif font-bold text-[#0b2a35] text-[16px] sm:text-[18px] hover:text-[#13606b] transition-colors cursor-pointer"
+                >
+                  <span>{faq.q}</span>
+                  <span
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-transform duration-300 shrink-0 ${
+                      isOpen ? 'bg-[#f5a300] text-[#2a1c00] rotate-90' : 'bg-[#f2f7f6] text-[#0b2a35]'
+                    }`}
+                  >
+                    &rarr;
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-[14px] sm:text-[15px] text-[#5b6b70] leading-relaxed border-t border-[#f2f7f6]">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 10. BOTTOM CONVERSION CTA (MATCHING USER TEMPLATE) */}
+      <div className="max-w-[1240px] mx-auto px-6 pt-16 pb-20">
+        <div className="rounded-[28px] bg-gradient-to-r from-[#0b2a35] to-[#13606b] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+          <div>
+            <h2 className="font-serif font-extrabold text-[28px] sm:text-[38px] leading-[1.1] mb-2 text-white">
+              Ready to explore coastal Karnataka?
+            </h2>
+            <p className="text-[#cfe3e4] text-[16px] max-w-[32em]">
+              Tell us where you want to go. We will reply with an all-inclusive quote in minutes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="tel:+917353837847"
+              className="btn-ghost rounded-[12px] px-5 py-3 text-[14px] font-bold flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[#f5a300]" />
+              <span>Call +91 73538 37847</span>
+            </a>
+            <a
+              href="https://wa.me/917353837847?text=Hi%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab%20/%20package."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-main rounded-[12px] px-6 py-3 text-[14px] font-extrabold flex items-center gap-2 uppercase tracking-wide cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 text-[#2a1c00]" />
+              <span>Message on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

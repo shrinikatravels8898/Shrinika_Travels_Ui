@@ -2,29 +2,36 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '../../lib/utils';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Phone, MessageCircle } from 'lucide-react';
 
 const NAV_LINKS = [
-  { name: 'HOME', path: '/' },
-  { name: 'ABOUT US', path: '/about' },
-  { name: 'SERVICES', path: '/services' },
-  { name: 'GET A CAB', path: '/get-a-cab' },
-  { name: 'CONTACT US', path: '/contact' },
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: 'Packages', path: '/packages' },
+  { name: 'Homestays', path: '/homestays' },
+  { name: 'Fleet', path: '/fleet' },
+  { name: 'Contact', path: '/contact' },
 ];
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled(y > 35);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
+      setScrollProgress(progress);
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -32,97 +39,178 @@ export const Header = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          isScrolled ? 'bg-[#292A2B] shadow-lg py-4' : 'bg-white py-6'
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300 text-white",
+          isScrolled
+            ? "bg-[#0b2a35]/95 backdrop-blur-md shadow-[0_10px_30px_-12px_rgba(0,19,26,0.8)] border-b border-[#245462]/60"
+            : "bg-[#0b2a35]/40 backdrop-blur-sm"
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          
+        <div
+          className={cn(
+            "flex items-center justify-between gap-4 max-w-[1240px] mx-auto px-4 sm:px-6 transition-all duration-300 flex-nowrap",
+            isScrolled ? "py-2.5" : "py-4"
+          )}
+        >
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-dark-950">
-               <MapPin className="h-6 w-6" />
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
+            aria-label="Shrinika Travels and Tour Circuits"
+          >
+            <div
+              className={cn(
+                "rounded-xl overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0 shadow-md border border-white/80 bg-white p-0.5",
+                isScrolled ? "w-[34px] h-[34px]" : "w-[40px] h-[40px]"
+              )}
+            >
+              <img
+                src="/apple-touch-icon.png"
+                alt="Shrinika Travels Logo"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="flex flex-col text-left mt-1">
-              <span className={cn("text-2xl font-serif font-bold leading-none transition-colors", isScrolled ? "text-white" : "text-dark-950")}>
-                Shrinika Travels
-              </span>
-              <span className="text-[10px] uppercase text-gray-400 tracking-wider mt-0.5">Premier Taxi Service</span>
+            <div className="flex flex-col text-left">
+              <b className="block font-serif font-extrabold text-[19px] leading-tight text-white tracking-tight whitespace-nowrap">
+                Shrinika
+              </b>
+              <small
+                className={cn(
+                  "block text-[11px] text-[#9fc3c8] transition-all duration-300 overflow-hidden font-medium whitespace-nowrap",
+                  isScrolled ? "max-h-0 opacity-0 m-0" : "max-h-4 opacity-100"
+                )}
+              >
+                Travels &amp; Tour Circuits
+              </small>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-1 lg:space-x-2">
+          {/* Desktop Navigation Links (Strictly Single Line, no text wrapping) */}
+          <nav
+            aria-label="Main"
+            className="hidden lg:flex items-center gap-1 xl:gap-2 font-medium text-[14px] xl:text-[15px] whitespace-nowrap shrink-0"
+          >
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.path || (link.path !== '/' && pathname.startsWith(link.path));
+              const isActive = pathname === link.path;
               return (
                 <Link
                   key={link.name}
                   href={link.path}
                   className={cn(
-                    'px-5 py-2.5 rounded-full text-[13px] font-bold transition-colors tracking-wide',
-                    isActive 
-                      ? 'bg-primary-500 text-white' 
-                      : isScrolled
-                        ? 'text-white hover:text-primary-500'
-                        : 'text-dark-950 hover:text-primary-500'
+                    "relative px-2.5 xl:px-3 py-1.5 text-[#cfe3e4] rounded-lg transition-colors hover:text-white whitespace-nowrap shrink-0 group",
+                    isActive && "text-white font-bold"
                   )}
                 >
-                  {link.name}
+                  <span className="whitespace-nowrap">{link.name}</span>
+                  <span
+                    className={cn(
+                      "absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#f5a300] transition-transform duration-300 origin-left",
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    )}
+                  />
                 </Link>
               );
             })}
           </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <a href="tel:7353837847" className="px-6 py-2.5 bg-primary-500 text-dark-950 font-bold rounded-lg text-sm hover:bg-primary-600 transition-colors">
-              +91 7353837847
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
+            <a
+              href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab.%20Please%20share%20the%20details%20and%20pricing."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-main rounded-xl px-5 py-2.5 text-[14px] font-extrabold text-[#2a1c00] shadow-md flex items-center justify-center whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+            >
+              <span className="whitespace-nowrap">Book a cab</span>
             </a>
-          </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className={cn("lg:hidden p-2 transition-colors", isScrolled ? "text-white" : "text-dark-950")}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden btn-ghost w-10 h-10 p-0 rounded-xl flex items-center justify-center shrink-0"
+              aria-label="Open menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              >
+                {mobileMenuOpen ? (
+                  <path d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path d="M4 8h16M4 16h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-dark-950 border-t border-gray-800 overflow-hidden"
-            >
-              <nav className="flex flex-col p-4 space-y-2">
-                {NAV_LINKS.map((link) => {
-                  const isActive = pathname === link.path || (link.path !== '/' && pathname.startsWith(link.path));
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={cn(
-                        'px-4 py-3 rounded-lg text-base font-bold transition-colors',
-                        isActive 
-                          ? 'bg-primary-500 text-white' 
-                          : 'text-white hover:bg-dark-800'
-                      )}
-                    >
-                      {link.name}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </motion.div>
+        {/* Scroll Progress Bar */}
+        <div
+          className={cn(
+            "absolute left-0 bottom-0 h-[3px] bg-[#f5a300] origin-left transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
           )}
-        </AnimatePresence>
+          style={{
+            width: "100%",
+            transform: `scaleX(${scrollProgress})`,
+          }}
+        />
       </header>
+
+      {/* Mobile Navigation Drawer */}
+      <div
+        className={cn(
+          "lg:hidden fixed inset-x-0 top-0 z-40 bg-[#0b2a35]/98 backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] pt-24 px-6 pb-8 shadow-2xl border-b border-[#245462]",
+          mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+        )}
+      >
+        <div className="flex flex-col space-y-1">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.name}
+              href={link.path}
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 px-2 font-serif text-[19px] font-bold text-white border-b border-[#245462]/60 hover:text-[#f5a300] transition-colors whitespace-nowrap"
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="pt-4 flex flex-col gap-3">
+            <a
+              href="tel:+917353837847"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 px-4 rounded-xl btn-ghost text-white text-center font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <Phone className="w-4 h-4 text-[#f5a300]" />
+              <span>Call +91 73538 37847</span>
+            </a>
+            <a
+              href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 px-4 rounded-xl btn-ghost text-white text-center font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4 text-[#34d399]" />
+              <span>WhatsApp Us</span>
+            </a>
+            <a
+              href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab.%20Please%20share%20the%20details%20and%20pricing."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 px-4 rounded-xl btn-main text-[#2a1c00] text-center font-black text-sm uppercase tracking-wider whitespace-nowrap"
+            >
+              Book a Cab &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
     </>
   );
 };

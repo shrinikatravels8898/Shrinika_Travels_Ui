@@ -106,20 +106,27 @@ export const BookingForm = ({ variant = 'default' }: { variant?: 'default' | 'tr
       onSubmit={handleSubmit(onSubmit)} 
       className={
         isHorizontal 
-        ? "w-full max-w-[1400px] mx-auto px-4" 
-        : "bg-white p-6 shadow-xl rounded-xl w-full max-w-4xl mx-auto border-t-4 border-primary-500"
+        ? "w-full max-w-[1300px] mx-auto" 
+        : "bg-white p-6 sm:p-8 shadow-xl rounded-3xl w-full max-w-4xl mx-auto border border-slate-100"
       }
     >
       {!isHorizontal && (
-        <h3 className="text-2xl mb-6 text-center font-bold text-dark-950 uppercase tracking-tight">Book Your Ride or Stay</h3>
+        <div className="text-center mb-6">
+          <span className="text-[11px] font-bold text-amber-600 uppercase tracking-widest block mb-1">
+            Doorstep Pickup & Best Rates
+          </span>
+          <h3 className="text-2xl font-serif font-bold text-slate-950 uppercase tracking-tight">
+            Book Your Ride or Stay
+          </h3>
+        </div>
       )}
       
       <div className={
         isHorizontal
-        ? "flex flex-col lg:flex-row gap-0 shadow-2xl rounded-sm bg-white items-stretch"
+        ? "flex flex-col lg:flex-row gap-0 shadow-2xl rounded-2xl lg:rounded-3xl bg-white items-stretch overflow-hidden border border-slate-200/90 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"
         : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
       }>
-        <div className={isHorizontal ? "flex-1 border-r border-gray-200 relative" : "relative"}>
+        <div className={isHorizontal ? "flex-1 relative" : "relative"}>
           <Controller
             name="pickup"
             control={control}
@@ -129,14 +136,14 @@ export const BookingForm = ({ variant = 'default' }: { variant?: 'default' | 'tr
                 value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
-                placeholder="Start Destination (e.g. Bengaluru, Mysuru, Coorg)"
+                placeholder="Pickup City / Landmark"
                 error={errors.pickup?.message}
-                className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white" : ""}
+                className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-4 text-xs sm:text-sm font-medium" : ""}
               />
             )}
           />
         </div>
-        <div className={isHorizontal ? "flex-1 border-r border-gray-200 relative" : "relative"}>
+        <div className={isHorizontal ? "flex-1 relative" : "relative"}>
           <Controller
             name="drop"
             control={control}
@@ -146,63 +153,67 @@ export const BookingForm = ({ variant = 'default' }: { variant?: 'default' | 'tr
                 value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
-                placeholder="End Destination (e.g. Chikkamagaluru, Udupi, Goa)"
+                placeholder="Drop Destination / Hotel"
                 error={errors.drop?.message}
-                className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white" : ""}
+                className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-4 text-xs sm:text-sm font-medium" : ""}
               />
             )}
           />
         </div>
-        <div className={isHorizontal ? "flex-1 border-r border-gray-200" : ""}>
+        <div className={isHorizontal ? "flex-1" : ""}>
           <Input
             type="date"
-            leftIcon={<Calendar className="h-5 w-5 text-gray-400" />}
+            leftIcon={<Calendar className="h-4 w-4 text-amber-500" />}
             error={errors.date?.message}
             {...register('date')}
-            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white" : ""}
+            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-4 text-xs sm:text-sm font-medium" : ""}
           />
         </div>
-        <div className={isHorizontal ? "flex-1 border-r border-gray-200" : ""}>
+        <div className={isHorizontal ? "flex-1" : ""}>
           <Input
             type="time"
-            leftIcon={<Clock className="h-5 w-5 text-gray-400" />}
+            leftIcon={<Clock className="h-4 w-4 text-amber-500" />}
             error={errors.time?.message}
             {...register('time')}
-            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white" : ""}
+            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-4 text-xs sm:text-sm font-medium" : ""}
           />
         </div>
-        <div className={isHorizontal ? "flex-1 border-r border-gray-200" : ""}>
+        <div className={isHorizontal ? "flex-1" : ""}>
           <Select
-            leftIcon={<Car className="h-5 w-5 border-none p-0 text-gray-400" />}
+            leftIcon={<Car className="h-4 w-4 text-amber-500" />}
             options={vehicleOptions}
             error={errors.vehicleCategoryId?.message}
             {...register('vehicleCategoryId')}
-            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white mt-0" : ""}
+            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-3 text-xs sm:text-sm font-medium mt-0" : ""}
           />
         </div>
         <div className={isHorizontal ? "flex-1" : ""}>
           <Input
             type="tel"
-            placeholder="Your Phone"
-            leftIcon={<Phone className="h-5 w-5 text-gray-400" />}
+            placeholder="Phone / WhatsApp"
+            leftIcon={<Phone className="h-4 w-4 text-amber-500" />}
             error={errors.passengers?.message}
             {...register('passengers')}
-            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white" : ""}
+            className={isHorizontal ? "border-0 focus:ring-0 rounded-none h-14 bg-white px-4 text-xs sm:text-sm font-medium" : ""}
           />
         </div>
       </div>
 
       {isHorizontal && (
-        <div className="text-white mt-8 flex flex-col items-center max-w-[1400px] mx-auto text-sm">
-           <Button type="submit" size="lg" className="px-14 py-4 rounded-full font-bold bg-[#A68A36] text-dark-950 hover:bg-[#8F762B] transition-colors uppercase border-transparent hover:border-transparent drop-shadow-2xl text-lg hover:-translate-y-1 transform">
-             Book Now!
-           </Button>
+        <div className="mt-6 flex flex-col items-center justify-center">
+           <button
+             type="submit"
+             className="px-12 py-3.5 rounded-full font-black bg-gradient-to-r from-amber-500 via-primary-500 to-amber-400 text-slate-950 hover:from-amber-400 hover:to-primary-400 transition-all uppercase tracking-wider text-sm shadow-xl shadow-amber-500/25 hover:shadow-2xl hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
+           >
+             <Car className="w-4 h-4 text-slate-950" />
+             <span>Search & Book Cab Now &rarr;</span>
+           </button>
         </div>
       )}
 
       {!isHorizontal && (
         <div className="mt-6 flex justify-center">
-          <Button type="submit" size="lg" className="px-12 w-full md:w-auto font-bold uppercase tracking-widest text-dark-950 transition-colors">
+          <Button type="submit" size="lg" className="px-12 w-full md:w-auto font-bold uppercase tracking-widest text-slate-950 transition-colors">
             Book Now!
           </Button>
         </div>

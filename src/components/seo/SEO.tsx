@@ -5,7 +5,9 @@ interface SEOProps {
   type?: string;
 }
 
-export default function SEO(_props: SEOProps) {
+export function SEO(_props: SEOProps) {
   // Handled natively via Next.js metadata API
   return null;
 }
+
+export default SEO;

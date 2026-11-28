@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Plane, Briefcase, Map, ShieldCheck, Clock, Users, Car, Fuel, Leaf, Zap, 
   Home, Key, Wifi, Utensils, Shield, Sparkles, Phone, CheckCircle2, ChevronDown, 
-  Compass, MapPin, Calendar, HelpCircle 
+  Compass, MapPin, Calendar, HelpCircle, Waves, Bike, Anchor, MessageCircle, ArrowRight
 } from 'lucide-react';
 import SEO from '../../components/seo/SEO';
 import { fadeUp, staggerContainer } from '../../animations/variants';
@@ -15,98 +15,156 @@ import Link from 'next/link';
 const VEHICLE_CATEGORIES = [
   {
     id: 'petrol',
-    title: 'Petrol Vehicles',
-    desc: 'Smooth and reliable petrol-powered vehicles for daily commutes.',
+    title: 'Petrol Sedans',
+    desc: 'Smooth and reliable petrol-powered vehicles for daily city commutes and local sightseeing.',
     icon: Car,
+    image: '/images/suzuki_dzire_sedan_1791655389614.jpg',
     capacity: '3+1 Seater',
     idealFor: 'City & Daily Rides',
     comfort: 'Full AC & Music System'
   },
   {
     id: 'diesel',
-    title: 'Diesel Vehicles',
-    desc: 'Powerful and efficient, ideal for long-distance and heavy journeys.',
+    title: 'Highway Diesel Sedans',
+    desc: 'Powerful and efficient, ideal for long-distance coastal travel and airport runs.',
     icon: Fuel,
+    image: '/images/toyota_etios_sedan_1791655421795.jpg',
     capacity: '4+1 Seater',
     idealFor: 'Outstation & Highway',
     comfort: 'Full AC & Spacious Boot'
   },
   {
     id: 'gas',
-    title: 'Gas Vehicles',
-    desc: 'Economical gas-powered rides offering cost-effective transportation.',
+    title: 'Family MPV (Ertiga)',
+    desc: 'Spacious 6-passenger vehicle offering comfortable, cost-effective family outings.',
     icon: Zap,
-    capacity: '3+1 Seater',
-    idealFor: 'Local & Short Trips',
-    comfort: 'AC & Clean Interiors'
+    image: '/images/suzuki_ertiga_mpv_1791655400635.jpg',
+    capacity: '6+1 Seater',
+    idealFor: 'Family & Group Tours',
+    comfort: 'Rear AC & Reclining Seats'
   },
   {
     id: 'ev',
-    title: 'EV Vehicles',
-    desc: 'Premium zero-emission electric vehicles for a quiet, eco-friendly ride.',
+    title: 'Luxury MPV (Innova Crysta)',
+    desc: 'Premium captain-seat comfort for long-distance highway cruising and corporate delegates.',
     icon: Leaf,
-    capacity: '4+1 Seater',
-    idealFor: 'Executive & Eco Travel',
-    comfort: 'Silent Cabin & Fast Climate'
+    image: '/images/toyota_innova_crysta_1791655410701.jpg',
+    capacity: '7 Seater',
+    idealFor: 'Executive & Outstation Travel',
+    comfort: 'Plush Captain Seats & Dual AC'
   }
 ];
 
 const SERVICES = [
   {
-    id: 'airport',
-    title: 'Airport Transfer',
-    desc: 'Reliable, on-time airport drop-offs and pickups. We track your flight to ensure we are always there when you land at Mangaluru, Goa, or Bengaluru.',
-    icon: Plane,
-    perks: ['Zero Toll Surcharge Surprises', 'Flight Delay Monitoring', 'Luggage Loading Assistance'],
+    id: 'scuba-diving',
+    title: 'Netrani Island Scuba Diving',
+    desc: 'Explore India’s premier coral reef diving at Netrani Island (Pigeon Island), Murudeshwar. Certified PADI instructors, speedboat transfers, and underwater 4K photography included.',
+    icon: Waves,
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800',
+    category: 'water',
+    categoryLabel: 'Ocean Adventure',
+    badge: 'PADI Certified',
+    perks: ['PADI Certified Instructors', 'Speedboat Transfer from Beach', 'Underwater Photos & 4K Video', 'No Swimming Skills Required'],
   },
   {
-    id: 'corporate',
-    title: 'Corporate Travel',
-    desc: 'Professional chauffeur services for executives, business delegates, and corporate retreats along the coastal corridor.',
-    icon: Briefcase,
-    perks: ['GST Invoicing Available', 'Uniformed Chauffeurs', 'Spotless AC Sedans'],
+    id: 'beach-games',
+    title: 'Beach Watersports & Games',
+    desc: 'Thrilling water adventures right at Murudeshwar Beach: Jet Ski rides, Parasailing, Banana rides, Speedboat cruises, and family beach sports.',
+    icon: Compass,
+    image: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&q=80&w=800',
+    category: 'water',
+    categoryLabel: 'Beach Action',
+    badge: 'High Thrill',
+    perks: ['Jet Ski & Speedboat Rides', 'Parasailing over Arabian Sea', 'Life Jackets & Certified Lifeguards', 'Family & Group Packages'],
+  },
+  {
+    id: 'bike-rental',
+    title: 'Self-Drive Bike & Scooter Rental',
+    desc: 'Explore Murudeshwar, hidden beach coves, and scenic coastal highways at your own pace with well-maintained Honda Activa scooters and Royal Enfield bikes.',
+    icon: Bike,
+    image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=800',
+    category: 'rentals',
+    categoryLabel: 'Self-Drive',
+    badge: 'Doorstep Delivery',
+    perks: ['Helmets & Documents Provided', 'Clean, Well-Maintained Fleet', 'Doorstep Delivery to Homestay', 'Daily & Weekly Flexible Rentals'],
+  },
+  {
+    id: 'boat-cruise',
+    title: 'Arabian Sea Sunset Boat Cruise',
+    desc: 'Mesmerizing evening boat cruises along the Murudeshwar coastline with dolphin spotting and unobstructed ocean views of the giant Shiva statue and Rajagopuram.',
+    icon: Anchor,
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=800',
+    category: 'water',
+    categoryLabel: 'Coastal Cruise',
+    badge: 'Dolphin Spotting',
+    perks: ['Sunset Dolphin Spotting', 'Panoramic Shiva Statue Sea Views', 'Private Family Boat Charters', 'Life Jackets Included'],
+  },
+  {
+    id: 'airport',
+    title: 'Airport Transfer (24/7)',
+    desc: 'Reliable, on-time airport drop-offs and pickups. We track your flight to ensure we are always there when you land at Mangaluru (IXE), Goa (GOX), or Bengaluru (BLR).',
+    icon: Plane,
+    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=800',
+    category: 'taxi',
+    categoryLabel: 'Airport Express',
+    badge: '100% Punctual',
+    perks: ['Zero Toll Surcharge Surprises', 'Flight Delay Monitoring', 'Luggage Loading Assistance', 'Door-to-Door Pickup'],
   },
   {
     id: 'city',
     title: 'Pilgrimage & Temple Tours',
-    desc: 'Customized temple and coastal circuits covering Murudeshwar, Gokarna, Kollur Mookambika, Udupi, and Idagunji.',
+    desc: 'Customized temple and coastal circuits covering Murudeshwar, Gokarna, Kollur Mookambika, Udupi, and Idagunji with courteous local chauffeurs.',
     icon: Map,
-    perks: ['Knowledgeable Local Drivers', 'Flexible Darshan Waiting', 'Door-to-Door Pickup'],
+    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=800',
+    category: 'tours',
+    categoryLabel: 'Spiritual Trail',
+    badge: 'Darshan Assistance',
+    perks: ['Knowledgeable Local Drivers', 'Flexible Darshan Waiting', 'Door-to-Door Pickup', 'Multiple Shrine Stops'],
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate Travel & Delegations',
+    desc: 'Professional chauffeur services for executives, business delegates, and corporate retreats along the coastal corridor.',
+    icon: Briefcase,
+    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=800',
+    category: 'taxi',
+    categoryLabel: 'Corporate',
+    badge: 'GST Invoicing',
+    perks: ['GST Invoicing Available', 'Uniformed Chauffeurs', 'Spotless AC Sedans', 'Direct Billing Accounts'],
   },
   {
     id: 'security',
-    title: 'VIP & Executive Transport',
+    title: 'VIP & Luxury MPV Transport',
     desc: 'Discreet, high-end transportation with top-tier Toyota Innova Crysta and executive sedans for high-profile clients.',
     icon: ShieldCheck,
-    perks: ['Premium Captain Seats', 'Enhanced Sanitization', 'Priority 24/7 Dispatch'],
+    image: '/images/toyota_innova_crysta_1791655410701.jpg',
+    category: 'taxi',
+    categoryLabel: 'Luxury Travel',
+    badge: 'Captain Seats',
+    perks: ['Premium Captain Seats', 'Enhanced Sanitization', 'Priority 24/7 Dispatch', 'Chauffeur in Formal Attire'],
   },
   {
     id: 'hourly',
-    title: 'Hourly & Daily Rental',
+    title: 'Hourly & Daily City Rental',
     desc: 'Book a vehicle with chauffeur by the hour or full day. Perfect for wedding functions, shopping trips, or multi-stop meetings.',
     icon: Clock,
-    perks: ['Unlimited Stops Allowed', 'Transparent Hourly Rates', 'Driver Allowance Included'],
+    image: '/images/suzuki_dzire_sedan_1791655389614.jpg',
+    category: 'taxi',
+    categoryLabel: 'Flexible Cabs',
+    badge: 'Unlimited Stops',
+    perks: ['Unlimited Stops Allowed', 'Transparent Hourly Rates', 'Driver Allowance Included', 'Local Guide Suggestions'],
   },
   {
     id: 'events',
     title: 'Group & Event Shuttles',
     desc: 'Coordinated multi-vehicle transportation for family celebrations, destination weddings, and tourist groups across Karnataka.',
     icon: Users,
-    perks: ['Multi-Cab Coordination', 'Luggage Carrier Options', 'Pre-Scheduled Timetable'],
-  },
-  {
-    id: 'homestay',
-    title: 'Homestay Accommodations',
-    desc: 'Cozy, scenic, and well-maintained homestays for families and couples seeking authentic local hospitality and nature views.',
-    icon: Home,
-    perks: ['Scenic Hillside Surroundings', 'Home-Cooked Food on Request', '24/7 Power & Hot Water'],
-  },
-  {
-    id: 'rented-house',
-    title: 'Private Rented Houses & Villas',
-    desc: 'Fully furnished independent rental houses for family vacations or extended workcations with complete privacy and kitchen.',
-    icon: Key,
-    perks: ['Private Kitchen & Hall', 'Exclusive Gated Parking', 'Short & Long Stays'],
+    image: '/images/suzuki_ertiga_mpv_1791655400635.jpg',
+    category: 'tours',
+    categoryLabel: 'Group Travel',
+    badge: 'Multi-Cab Combos',
+    perks: ['Multi-Cab Coordination', 'Luggage Carrier Options', 'Pre-Scheduled Timetable', 'Dedicated Coordinator'],
   },
 ];
 
@@ -116,6 +174,7 @@ const TOUR_CIRCUITS = [
     route: 'Murudeshwar → Idagunji → Gokarna → Kollur',
     duration: '1 to 2 Days',
     idealCar: 'Dzire / Ertiga / Innova',
+    image: 'https://images.unsplash.com/photo-1600100397608-f010e4479e0a?auto=format&fit=crop&q=80&w=900',
     desc: 'Visit the world-famous Murudeshwar Shiva Temple, Lord Ganesha at Idagunji, Mahabaleshwar in Gokarna, and Goddess Mookambika at Kollur with calm, patient drivers.',
     badge: 'Most Popular',
   },
@@ -124,6 +183,7 @@ const TOUR_CIRCUITS = [
     route: 'IXE Airport ↔ Udupi / Manipal / Murudeshwar',
     duration: 'Direct Non-Stop (~3.5 hrs)',
     idealCar: 'Sedan / Crysta MPV',
+    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&q=80&w=900',
     desc: 'Seamless highway transfers with meet-and-greet service at Mangaluru Airport. Never worry about missed flights or late night arrivals.',
     badge: 'Fixed Fare',
   },
@@ -132,6 +192,7 @@ const TOUR_CIRCUITS = [
     route: 'Om Beach → Kudle Beach → Malpe & St. Mary’s',
     duration: 'Full Day Sightseeing',
     idealCar: 'Ertiga / XUV700 / Sedan',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=900',
     desc: 'Experience Karnataka’s most stunning coastal beaches, water adventures, Netrani Island scuba transfers, and picturesque sunset viewpoints.',
     badge: 'Scenic Route',
   },
@@ -140,40 +201,10 @@ const TOUR_CIRCUITS = [
     route: 'Murudeshwar → Jog Falls → Yana Rocks → Sirsi',
     duration: 'Full Day (~10–12 hrs)',
     idealCar: 'Mahindra XUV700 / Innova',
+    image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&q=80&w=900',
     desc: 'Ascend the lush Western Ghats to witness the awe-inspiring Jog Falls, the mysterious monolithic Yana Rocks, and ancient rainforest trails.',
     badge: 'Nature Lover',
   },
-];
-
-const STAY_OPTIONS = [
-  {
-    id: 'scenic-homestay',
-    type: 'Homestay',
-    title: 'Premium Family Homestay',
-    subtitle: 'Nature Views · Warm Hospitality · Home-Cooked Food',
-    desc: 'Experience warm hospitality in a serene hillside setting. Ideal for families, couples, and vacationers seeking peaceful surroundings, spotless rooms, and authentic local comfort.',
-    exteriorImg: '/images/homestay_scenic_exterior_1791654079456.jpg',
-    interiorImg: '/images/homestay_cozy_bedroom_1791654092190.jpg',
-    capacity: 'Up to 6–8 Guests',
-    rooms: 'Deluxe Rooms, 2 & 3 BHK',
-    idealFor: 'Family Vacations & Weekend Getaways',
-    amenities: ['Free High-Speed Wi-Fi', 'Home-Cooked Meals Available', '24/7 Power & Hot Water', 'Free Parking & Cab Assistance'],
-    categoryParam: 'homestay',
-  },
-  {
-    id: 'private-rented-house',
-    type: 'Rented House',
-    title: 'Independent Furnished Rented House',
-    subtitle: 'Complete Privacy · Modular Kitchen · Short & Long Stays',
-    desc: 'Enjoy complete independence with a full private house rental. Equipped with a modern kitchen, spacious living hall, private lawn, and dedicated parking for families or groups.',
-    exteriorImg: '/images/rented_house_villa_exterior_1791654105127.jpg',
-    interiorImg: '/images/rented_house_living_kitchen_1791654114319.jpg',
-    capacity: 'Up to 10+ Guests',
-    rooms: '1 BHK, 2 BHK & Full Villa',
-    idealFor: 'Group Stays, Long Stays & Workcations',
-    amenities: ['Fully Equipped Kitchen', 'Private Lawn & Balcony', 'AC Bedrooms & Living Hall', '24/7 Security & Caretaker'],
-    categoryParam: 'rented-house',
-  }
 ];
 
 const HOW_IT_WORKS = [
@@ -199,35 +230,12 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const FAQS = [
-  {
-    q: 'Are tolls, driver allowances, and fuel included in the quoted fare?',
-    a: 'Yes! We provide upfront transparent rates. For outstation packages, we clearly specify whether tolls and parking are included or payable as actuals, so there are never any surprise charges.',
-  },
-  {
-    q: 'Can we book a cab for a customized multi-day tour covering multiple destinations?',
-    a: 'Absolutely. We specialize in custom multi-day pilgrim and tourist packages across Karnataka, Goa, and Maharashtra. Call our team at +91 7353837847 to tailor your customized route and schedule.',
-  },
-  {
-    q: 'How early should I book for Mangaluru or Goa airport transfers?',
-    a: 'We recommend booking at least 12 to 24 hours in advance to guarantee vehicle allocation, though our 24/7 dispatch desk can accommodate emergency bookings on short notice based on availability.',
-  },
-  {
-    q: 'Can we inspect or book homestays and rented houses for longer stays?',
-    a: 'Yes! Our homestays and private villas support both weekend stays and extended weekly/monthly workcations. They include full kitchens, power backup, and high-speed Wi-Fi.',
-  },
-  {
-    q: 'What is your cancellation and refund policy?',
-    a: 'We offer flexible cancellations. If your travel plans change, notify us at least 6 hours prior to your scheduled pickup time for a seamless reschedule or cancellation.',
-  },
-];
-
 export default function ServicesPage() {
-  const [activePhotoView, setActivePhotoView] = useState<Record<string, 'exterior' | 'interior'>>({
-    'scenic-homestay': 'exterior',
-    'private-rented-house': 'exterior',
-  });
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [serviceCategory, setServiceCategory] = useState<string>('all');
+
+  const filteredServices = serviceCategory === 'all' 
+    ? SERVICES 
+    : SERVICES.filter(s => s.category === serviceCategory);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -236,7 +244,6 @@ export default function ServicesPage() {
         description="Explore our range of premium taxi services, homestays, and rented house accommodations with Shrinika Travels." 
       />
 
-      {/* Hero Section */}
       <section className="relative h-[55vh] min-h-[420px] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
           <img 
@@ -277,7 +284,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
       <section className="py-24 bg-gray-50 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -288,44 +294,108 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {SERVICES.map((service, index) => {
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2.5 mb-12">
+            {[
+              { label: "All Services", value: "all" },
+              { label: "Water & Ocean Adventures", value: "water" },
+              { label: "Airport & Taxi Transfers", value: "taxi" },
+              { label: "Tours & Sightseeing", value: "tours" },
+              { label: "Bike & Scooter Rentals", value: "rentals" },
+            ].map((cat) => (
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => setServiceCategory(cat.value)}
+                className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all ${
+                  serviceCategory === cat.value
+                    ? "bg-dark-950 text-white shadow-md shadow-dark-950/20"
+                    : "bg-white text-gray-700 border border-gray-200 hover:border-primary-500 hover:text-dark-950"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredServices.map((service, index) => {
               const Icon = service.icon;
               return (
                 <motion.div
                   key={service.id}
+                  layout
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
+                  whileHover={{ y: -8 }}
                   transition={{ delay: index * 0.05, duration: 0.4 }}
-                  className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary-500 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-md hover:shadow-2xl hover:border-primary-500 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="w-14 h-14 bg-primary-50 text-primary-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-500 group-hover:text-dark-950 transition-colors">
-                      <Icon className="w-7 h-7" />
+                    {/* Visual Card Cover with Hover Zoom */}
+                    <div className="relative h-56 w-full overflow-hidden bg-gray-100">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-dark-950/20 to-transparent" />
+                      
+                      {/* Top floating badges */}
+                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary-500 text-dark-950 shadow-md">
+                          {service.badge}
+                        </span>
+                        <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-dark-900/80 backdrop-blur-md text-white border border-white/20">
+                          {service.categoryLabel}
+                        </span>
+                      </div>
+
+                      {/* Floating bottom icon badge */}
+                      <div className="absolute -bottom-4 right-6 w-12 h-12 bg-white text-primary-600 rounded-2xl flex items-center justify-center shadow-lg border border-gray-100 group-hover:bg-primary-500 group-hover:text-dark-950 transition-colors">
+                        <Icon className="w-6 h-6" />
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold font-serif text-dark-950 mb-3 group-hover:text-primary-600 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                      {service.desc}
-                    </p>
-                    {service.perks && (
-                      <ul className="space-y-2 mb-6 pt-4 border-t border-gray-100">
-                        {service.perks.map((perk, i) => (
-                          <li key={i} className="flex items-center text-xs font-semibold text-dark-800">
-                            <span className="text-primary-500 mr-2">✓</span>
-                            <span>{perk}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+
+                    <div className="p-7 pt-8">
+                      <h3 className="text-2xl font-serif font-bold text-dark-950 mb-3 group-hover:text-primary-600 transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                        {service.desc}
+                      </p>
+                      {service.perks && (
+                        <ul className="space-y-2 mb-6 pt-4 border-t border-gray-100">
+                          {service.perks.map((perk, i) => (
+                            <li key={i} className="flex items-center text-xs font-semibold text-gray-800">
+                              <span className="text-emerald-500 font-bold mr-2">✓</span>
+                              <span>{perk}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
-                  <Link href={`/get-a-cab?service=${service.id}`} className="mt-auto">
-                    <Button variant="outline" className="w-full text-xs font-bold py-2.5 bg-gray-50 border-transparent hover:bg-dark-950 hover:text-white transition-colors">
-                      Book Service
-                    </Button>
-                  </Link>
+
+                  <div className="p-7 pt-0 flex items-center gap-3">
+                    <Link href={`/get-a-cab?service=${service.id}`} className="flex-1">
+                      <Button className="w-full text-xs font-bold py-3.5 rounded-xl shadow-md">
+                        Book Service &rarr;
+                      </Button>
+                    </Link>
+                    <a
+                      href={`https://wa.me/917353837847?text=${encodeURIComponent(
+                        `Hello Shrinika Travels, I would like to inquire about "${service.title}". Please share pricing and availability.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
+                      title="WhatsApp Inquiry"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                    </a>
+                  </div>
                 </motion.div>
               );
             })}
@@ -333,7 +403,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Popular Tourist Circuits */}
       <section className="py-24 bg-white relative overflow-hidden border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -351,47 +420,67 @@ export default function ServicesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                whileHover={{ y: -8 }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="bg-gray-50 p-8 rounded-2xl border border-gray-200/80 hover:border-primary-500 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="bg-white rounded-3xl overflow-hidden border border-gray-200/90 shadow-md hover:shadow-2xl hover:border-primary-500 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 bg-primary-500/10 text-primary-700 text-xs font-bold rounded-full">
-                      {circuit.badge}
-                    </span>
-                    <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-primary-500" />
-                      {circuit.duration}
-                    </span>
+                  <div className="relative h-60 w-full overflow-hidden bg-gray-100">
+                    <img
+                      src={circuit.image}
+                      alt={circuit.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-dark-950/30 to-transparent" />
+                    
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                      <span className="px-3 py-1 bg-primary-500 text-dark-950 text-xs font-bold rounded-full shadow-md">
+                        {circuit.badge}
+                      </span>
+                      <span className="text-xs font-semibold text-white bg-dark-950/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-primary-400" />
+                        {circuit.duration}
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <div className="flex items-center gap-2 text-xs font-bold text-white bg-dark-950/80 backdrop-blur-md p-2.5 rounded-xl border border-white/10">
+                        <MapPin className="w-4 h-4 shrink-0 text-primary-400" />
+                        <span className="truncate">{circuit.route}</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <h3 className="text-2xl font-serif font-bold text-dark-950 mb-2">
-                    {circuit.title}
-                  </h3>
-                  
-                  <div className="flex items-center gap-2 text-xs font-bold text-primary-600 mb-4 bg-primary-50/50 p-2.5 rounded-lg border border-primary-100">
-                    <MapPin className="w-4 h-4 shrink-0 text-primary-500" />
-                    <span>{circuit.route}</span>
-                  </div>
+                  <div className="p-7">
+                    <h3 className="text-2xl font-serif font-bold text-dark-950 mb-3 group-hover:text-primary-600 transition-colors">
+                      {circuit.title}
+                    </h3>
+                    
+                    <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                      {circuit.desc}
+                    </p>
 
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                    {circuit.desc}
-                  </p>
-
-                  <div className="flex items-center justify-between text-xs font-medium text-gray-500 pb-6 border-b border-gray-200">
-                    <span>Recommended Fleet:</span>
-                    <span className="font-bold text-dark-950">{circuit.idealCar}</span>
+                    <div className="flex items-center justify-between text-xs font-medium text-gray-500 py-3 px-4 rounded-xl bg-gray-50 border border-gray-100">
+                      <span>Recommended Fleet:</span>
+                      <span className="font-bold text-primary-700">{circuit.idealCar}</span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-6 flex items-center justify-between gap-4">
+                <div className="p-7 pt-0 flex items-center gap-4">
                   <Link href={`/get-a-cab?circuit=${encodeURIComponent(circuit.title)}`} className="flex-1">
-                    <Button className="w-full font-bold text-xs py-3">Book This Circuit</Button>
+                    <Button className="w-full font-bold text-xs py-3.5 rounded-xl shadow-md">Book Circuit &rarr;</Button>
                   </Link>
-                  <a href="tel:7353837847" className="flex-1">
-                    <Button variant="outline" className="w-full font-bold text-xs py-3 border-gray-300 hover:bg-dark-950 hover:text-white">
-                      Inquire on Phone
-                    </Button>
+                  <a
+                    href={`https://wa.me/917353837847?text=${encodeURIComponent(
+                      `Hello Shrinika Travels, I would like to book the "${circuit.title}" (${circuit.route}). Please share rates and details.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
+                    title="WhatsApp Inquiry"
+                  >
+                    <MessageCircle className="w-4 h-4" />
                   </a>
                 </div>
               </motion.div>
@@ -400,135 +489,106 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Homestay & Rented House Section */}
-      <section className="py-24 bg-dark-950 relative overflow-hidden text-white">
+      {/* Fleet Showcase with Real Car Imagery */}
+      <section className="py-24 bg-gray-50 relative overflow-hidden border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">ACCOMMODATION & RETREATS</span>
-            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-white mb-4">Homestays & Furnished Rented Houses</h2>
-            <p className="text-gray-400 text-base sm:text-lg">
-              Enjoy peaceful coastal stays with warm hospitality, authentic home cooking, and private villa rentals in Murudeshwar.
+            <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">OUR MODERN FLEET</span>
+            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">Well-Maintained, Sanitized Vehicles</h2>
+            <p className="text-gray-500 text-base sm:text-lg">
+              Choose from compact sedans, spacious Ertiga MPVs, and luxury Toyota Innova Crystas for your journey.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {STAY_OPTIONS.map((stay, idx) => {
-              const currentView = activePhotoView[stay.id] || 'exterior';
-              const activeImg = currentView === 'exterior' ? stay.exteriorImg : stay.interiorImg;
-
-              return (
-                <motion.div
-                  key={stay.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.15, duration: 0.5 }}
-                  className="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-primary-500 transition-all duration-300 shadow-2xl flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-dark-800">
-                      <AnimatePresence mode="wait">
-                        <motion.img
-                          key={activeImg}
-                          src={activeImg}
-                          alt={`${stay.title} - ${currentView}`}
-                          referrerPolicy="no-referrer"
-                          initial={{ opacity: 0, scale: 1.06 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.4 }}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </AnimatePresence>
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-950/30 to-transparent" />
-
-                      <div className="absolute top-4 right-4 flex items-center bg-dark-950/85 backdrop-blur-md p-1 rounded-lg border border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => setActivePhotoView(prev => ({ ...prev, [stay.id]: 'exterior' }))}
-                          className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                            currentView === 'exterior'
-                              ? 'bg-primary-500 text-dark-950'
-                              : 'text-gray-300 hover:text-white'
-                          }`}
-                        >
-                          Exterior View
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActivePhotoView(prev => ({ ...prev, [stay.id]: 'interior' }))}
-                          className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                            currentView === 'interior'
-                              ? 'bg-primary-500 text-dark-950'
-                              : 'text-gray-300 hover:text-white'
-                          }`}
-                        >
-                          Interior View
-                        </button>
-                      </div>
-
-                      <div className="absolute bottom-4 left-6 right-6">
-                        <span className="text-xs font-bold uppercase tracking-widest text-primary-500 block mb-1">
-                          {stay.type} · {stay.rooms}
-                        </span>
-                        <h3 className="text-2xl font-serif font-bold text-white drop-shadow-md">
-                          {stay.title}
-                        </h3>
-                      </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {VEHICLE_CATEGORIES.map((v, i) => (
+              <motion.div
+                key={v.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -6 }}
+                transition={{ delay: i * 0.1, duration: 0.4 }}
+                className="bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-primary-500 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="h-44 w-full overflow-hidden bg-gray-50 flex items-center justify-center p-3">
+                    <img
+                      src={v.image}
+                      alt={v.title}
+                      className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-serif font-bold text-lg text-dark-950">{v.title}</h4>
+                      <span className="text-[11px] font-bold text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-full">
+                        {v.capacity}
+                      </span>
                     </div>
-
-                    <div className="p-8">
-                      <p className="text-xs font-semibold text-primary-500 tracking-wide mb-3">
-                        {stay.subtitle}
-                      </p>
-                      <p className="text-gray-300 leading-relaxed mb-6 text-sm">
-                        {stay.desc}
-                      </p>
-
-                      <div className="space-y-3 mb-6 bg-dark-950/70 p-6 rounded-xl border border-gray-800">
-                        <div className="flex justify-between items-center border-b border-gray-800 pb-3 text-sm">
-                          <span className="text-gray-400 font-medium">Guest Capacity</span>
-                          <span className="font-bold text-white">{stay.capacity}</span>
-                        </div>
-                        <div className="flex justify-between items-center border-b border-gray-800 pb-3 text-sm">
-                          <span className="text-gray-400 font-medium">Configuration</span>
-                          <span className="font-bold text-white">{stay.rooms}</span>
-                        </div>
-                        <div className="flex justify-between items-center text-sm pt-1">
-                          <span className="text-gray-400 font-medium">Ideal For</span>
-                          <span className="font-bold text-primary-500">{stay.idealFor}</span>
-                        </div>
+                    <p className="text-gray-500 text-xs leading-relaxed mb-4">{v.desc}</p>
+                    <div className="space-y-1.5 text-xs text-gray-700 pt-3 border-t border-gray-100">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Comfort:</span>
+                        <span className="font-semibold text-dark-900">{v.comfort}</span>
                       </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                        {stay.amenities.map((amenity) => (
-                          <div key={amenity} className="flex items-center text-xs text-gray-200 font-medium">
-                            <span className="text-primary-500 mr-2 font-bold">✓</span>
-                            <span>{amenity}</span>
-                          </div>
-                        ))}
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Ideal For:</span>
+                        <span className="font-semibold text-dark-900">{v.idealFor}</span>
                       </div>
                     </div>
                   </div>
-
-                  <div className="px-8 pb-8 pt-4 border-t border-gray-800/80 flex flex-col sm:flex-row gap-4">
-                    <Link href={`/get-a-cab?category=${stay.categoryParam}`} className="flex-1">
-                      <Button className="w-full py-3.5 font-bold whitespace-nowrap">Book {stay.type}</Button>
-                    </Link>
-                    <a href="tel:7353837847" className="flex-1">
-                      <Button variant="outline" className="w-full py-3.5 font-bold border-gray-700 text-white hover:bg-primary-500 hover:text-dark-950 hover:border-primary-500 whitespace-nowrap">
-                        Call Desk
-                      </Button>
-                    </a>
-                  </div>
-                </motion.div>
-              );
-            })}
+                </div>
+                <div className="p-6 pt-0">
+                  <Link href="/get-a-cab">
+                    <Button variant="outline" className="w-full text-xs font-bold py-2.5 bg-gray-50 border-gray-200 hover:bg-dark-950 hover:text-white">
+                      Book This Vehicle
+                    </Button>
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How Booking Works (4 Steps) */}
+      {/* Promotional Homestay Banner (replacing bulky duplicate cards) */}
+      <section className="py-20 bg-dark-950 relative overflow-hidden text-white border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-gradient-to-r from-primary-950/60 via-dark-900 to-primary-950/60 p-8 sm:p-12 rounded-3xl border border-primary-500/30 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+            <div className="max-w-2xl text-left">
+              <span className="text-primary-500 font-bold tracking-widest uppercase text-xs block mb-2">
+                AUTHENTIC COASTAL ACCOMMODATION
+              </span>
+              <h3 className="text-2xl sm:text-4xl font-serif font-bold text-white mb-3">
+                Looking for Coastal Homestays or Private Rented Villas?
+              </h3>
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Enjoy peaceful stays near Murudeshwar beach with complimentary railway station pickup & drop, authentic Karavali home-cooked meals by local hosts, and self-cooking kitchens with full cooking vessels provided. Short & long stay bookings available.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto">
+              <Link href="/homestays" className="w-full sm:w-auto">
+                <Button className="w-full sm:w-auto px-8 py-4 font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-primary-500/20">
+                  Explore Homestays & Villas &rarr;
+                </Button>
+              </Link>
+              <a
+                href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20am%20interested%20in%20booking%20a%20Homestay%20or%20Rented%20House%20in%20Murudeshwar."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto"
+              >
+                <Button variant="outline" className="w-full sm:w-auto px-6 py-4 font-bold text-xs uppercase tracking-wider rounded-xl border-gray-700 text-white hover:bg-white hover:text-dark-950">
+                  Inquire on WhatsApp
+                </Button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -555,52 +615,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Frequently Asked Questions */}
-      <section className="py-24 bg-gray-50 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">CLEAR ANSWERS</span>
-            <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-500 text-base">Everything you need to know about taxi billing, tour routes, and stays.</p>
-          </div>
-
-          <div className="space-y-4">
-            {FAQS.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div 
-                  key={index} 
-                  className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm transition-colors"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-serif font-bold text-dark-950 text-lg hover:text-primary-600 transition-colors"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-primary-500 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4"
-                      >
-                        {faq.a}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
       <section className="py-24 bg-dark-950 text-white relative text-center">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl sm:text-5xl font-serif font-bold text-white mb-6">Ready to Book Your Next Journey?</h2>

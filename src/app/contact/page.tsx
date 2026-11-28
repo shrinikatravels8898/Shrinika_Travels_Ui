@@ -37,21 +37,6 @@ const CONTACT_HIGHLIGHTS = [
   },
 ];
 
-const CONTACT_FAQS = [
-  {
-    q: 'How fast will someone respond after I submit the inquiry?',
-    a: 'When you submit the form, it directly routes your message to our WhatsApp dispatch desk (+91 7353837847). A manager typically responds within 2 to 5 minutes with vehicle options and exact pricing.',
-  },
-  {
-    q: 'Can I request an immediate taxi pickup at Murudeshwar Railway Station?',
-    a: 'Yes! We maintain standby cabs around Murudeshwar Railway Station and Temple Road. Call +91 7353837847 as soon as your train arrives or 30 minutes in advance for zero waiting time.',
-  },
-  {
-    q: 'Do you provide early morning pickups for Mangaluru or Goa flights?',
-    a: 'Yes, our 24/7 night dispatch guarantees punctual early-morning pickups (including 1:00 AM – 5:00 AM slots) with verified drivers.',
-  },
-];
-
 export default function ContactPage() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -92,7 +77,6 @@ export default function ContactPage() {
         description="Get in touch with Shrinika Travels for your taxi, outstation cab, homestay, and rental booking needs." 
       />
 
-      {/* Hero Section */}
       <section className="relative h-[55vh] min-h-[420px] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
           <img 
@@ -133,7 +117,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Quick Contact Hotlines */}
       <section className="relative z-30 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {CONTACT_HIGHLIGHTS.map((item, idx) => {
@@ -170,12 +153,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Main Contact Section: Info + Form */}
       <section className="py-24 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             
-            {/* Info Panel */}
             <motion.div 
               initial="hidden"
               whileInView="visible"
@@ -247,7 +228,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Landmark Callout */}
               <div className="bg-primary-50 p-6 rounded-2xl border border-primary-200">
                 <div className="flex items-center gap-3 mb-2">
                   <Navigation className="w-5 h-5 text-primary-600 shrink-0" />
@@ -259,7 +239,6 @@ export default function ContactPage() {
               </div>
             </motion.div>
             
-            {/* Form */}
             <motion.div 
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -335,29 +314,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact FAQs Section */}
-      <section className="py-20 bg-white border-t border-gray-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="text-primary-500 font-bold tracking-widest uppercase text-xs block mb-2">QUICK HELP</span>
-            <h3 className="text-2xl sm:text-4xl font-serif font-bold text-dark-950">Common Inquiries</h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CONTACT_FAQS.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-gray-50 border border-gray-100 flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xs mb-3">
-                    ?
-                  </div>
-                  <h4 className="font-serif font-bold text-dark-950 text-base mb-2">{faq.q}</h4>
-                  <p className="text-gray-600 text-xs leading-relaxed">{faq.a}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

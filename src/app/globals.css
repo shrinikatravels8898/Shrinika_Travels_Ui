@@ -1,41 +1,199 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
+:root {
+  --ink: #0b2a35;
+  --lagoon: #13606b;
+  --marigold: #f5a300;
+  --foam: #f2f7f6;
+  --muted: #5b6b70;
+  --line: #d5e2e1;
+  --card: #ffffff;
+  --card-text: #0b2a35;
+  --field: #f2f7f6;
+  --page: #f2f7f6;
+  --page-text: #0b2a35;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
-  
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --color-ink: #0b2a35;
+  --color-lagoon: #13606b;
+  --color-marigold: #f5a300;
+  --color-foam: #f2f7f6;
+  --color-muted: #5b6b70;
+  --color-line: #d5e2e1;
+
   --color-primary-50: #fff9e6;
   --color-primary-100: #ffefc2;
   --color-primary-200: #ffe08a;
   --color-primary-300: #ffce47;
   --color-primary-400: #ffbc0f;
-  --color-primary-500: #f5a800; /* Main Gold/Yellow */
+  --color-primary-500: #f5a300; /* Marigold */
   --color-primary-600: #d68500;
   --color-primary-700: #b36100;
   --color-primary-800: #8f4b05;
   --color-primary-900: #753d08;
-  --color-primary-950: #421e00;
+  --color-primary-950: #0b2a35;
 
-  --color-dark-50: #f6f6f6;
-  --color-dark-100: #e7e7e7;
-  --color-dark-200: #d1d1d1;
-  --color-dark-300: #b0b0b0;
-  --color-dark-400: #888888;
-  --color-dark-500: #6d6d6d;
-  --color-dark-600: #5d5d5d;
-  --color-dark-700: #4f4f4f;
-  --color-dark-800: #454545;
-  --color-dark-900: #3d3d3d;
-  --color-dark-950: #222222; /* Main Dark Charcoal */
+  --color-dark-50: #f2f7f6;
+  --color-dark-100: #e2eceb;
+  --color-dark-200: #c6d9d7;
+  --color-dark-300: #9cb8b6;
+  --color-dark-400: #6f9492;
+  --color-dark-500: #517775;
+  --color-dark-600: #3e5f5e;
+  --color-dark-700: #334d4c;
+  --color-dark-800: #13606b;
+  --color-dark-900: #0e404b;
+  --color-dark-950: #0b2a35; /* Deep Ink */
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
   body {
-    @apply font-sans text-dark-800 bg-white antialiased;
+    background-color: var(--page);
+    color: var(--page-text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif text-dark-950 font-bold tracking-tight;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom interactive animations from brand design */
+.btn-main {
+  background: var(--marigold);
+  color: #2a1c00;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s var(--ease), background .25s;
+}
+.btn-main:hover {
+  background: #ffb71f;
+}
+.btn-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn-main:hover::after {
+  transform: translateX(120%);
+  transition: transform .7s var(--ease);
+}
+
+.btn-ghost {
+  border: 1.5px solid #3a7580;
+  color: #fff;
+  background: transparent;
+  transition: background .25s, border-color .25s;
+}
+.btn-ghost:hover {
+  background: rgba(19, 96, 107, 0.4);
+  border-color: #5ea4b0;
+}
+
+/* SVG Scene Animations */
+.cab-drive {
+  animation: drive 26s linear infinite;
+}
+.wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin .8s linear infinite;
+}
+.route-dashes {
+  stroke-dasharray: 6 16;
+}
+.ping-dot {
+  animation: ping 2s infinite;
+}
+.marquee-track {
+  animation: marq 32s linear infinite;
+}
+
+/* Page Loader Animations */
+.road-lines {
+  stroke-dasharray: 18 22;
+  animation: roadDash 0.65s linear infinite;
+}
+.taxi-drive-across {
+  animation: driveAcross 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.pin-bounce {
+  animation: pinBounce 1.6s ease-in-out infinite;
+}
+.taxi-chassis {
+  animation: cabBounce 0.35s ease-in-out infinite;
+}
+.shimmer-teal {
+  position: relative;
+  overflow: hidden;
+  background-color: #10333f;
+}
+.shimmer-teal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(24, 72, 87, 0.6) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: shimmerSweep 1.8s infinite;
+}
+
+@keyframes roadDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes driveAcross {
+  0% { transform: translateX(-180px); }
+  100% { transform: translateX(540px); }
+}
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes cabBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+@keyframes shimmerSweep {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes drive {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(1640px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+}
+@keyframes marq {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-drive, .wheel-spin, .marquee-track, .ping-dot {
+    animation: none;
   }
 }

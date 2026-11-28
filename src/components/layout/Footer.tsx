@@ -6,16 +6,18 @@ export const Footer = () => {
     <footer className="bg-dark-950 pt-20 pb-10 text-white border-t-4 border-primary-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          {/* Brand */}
           <div>
-            <Link href="/" className="flex items-center space-x-2 mb-6">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-dark-950">
-                 <MapPin className="h-6 w-6" />
+            <Link href="/" className="flex items-center space-x-3 mb-6 group">
+              <div className="relative flex h-11 w-11 items-center justify-center rounded-xl overflow-hidden shadow-md border border-white/80 bg-white p-0.5 shrink-0 group-hover:scale-105 transition-transform">
+                <img
+                  src="/apple-touch-icon.png"
+                  alt="Shrinika Travels Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="text-2xl font-serif font-bold text-white leading-none">Shrinika Travels</span>
-                <span className="text-[10px] uppercase text-gray-400 tracking-wider">Taxi, Homestay & Rentals</span>
+                <span className="text-[10px] uppercase text-gray-400 tracking-wider mt-1">Taxi, Homestay &amp; Tour Circuits</span>
               </div>
             </Link>
             <p className="text-gray-400 leading-relaxed max-w-sm text-sm pl-0">
@@ -23,15 +25,17 @@ export const Footer = () => {
             </p>
           </div>
 
-          {/* Useful Links */}
           <div>
             <h4 className="text-xl font-serif font-semibold mb-6">Useful Links</h4>
             <ul className="space-y-3">
               {[
                 { n: 'Home', p: '/' },
-                { n: 'About Us', p: '/about' },
+                { n: 'Tour Packages', p: '/packages' },
+                { n: 'Vehicle Fleet', p: '/fleet' },
                 { n: 'Services', p: '/services' },
-                { n: 'Get a cab', p: '/get-a-cab' },
+                { n: 'Homestays & Stays', p: '/homestays' },
+                { n: 'Book a Cab', p: '/get-a-cab' },
+                { n: 'About Us', p: '/about' },
                 { n: 'Contacts', p: '/contact' }
               ].map(link => (
                 <li key={link.n} className="flex items-center text-gray-400 hover:text-primary-500 transition-colors">
@@ -42,7 +46,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
              <h4 className="text-xl font-serif font-semibold mb-6">Contact Info</h4>
              <ul className="space-y-4">
@@ -66,7 +69,6 @@ export const Footer = () => {
              </ul>
           </div>
 
-          {/* Legal Policies */}
           <div>
              <h4 className="text-xl font-serif font-semibold mb-6">Legal</h4>
              <ul className="space-y-3">
@@ -85,7 +87,6 @@ export const Footer = () => {
 
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
           <p>Shrinika Travels &copy; {new Date().getFullYear()}. All Rights Reserved.</p>
         </div>

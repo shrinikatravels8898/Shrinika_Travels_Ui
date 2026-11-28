@@ -72,7 +72,6 @@ export default function AboutPage() {
         description="Learn more about Shrinika Travels, your premier taxi service, homestay, and rental booking provider in Karnataka and India." 
       />
 
-      {/* Hero Section */}
       <section className="relative h-[55vh] min-h-[420px] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
           <img 
@@ -113,7 +112,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Stats Counter Bar */}
       <section className="bg-dark-950 border-b border-primary-500/30 py-10 relative z-20 shadow-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -133,7 +131,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Story & Legacy Section */}
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -207,7 +204,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Core Principles & Pillars */}
       <section className="py-24 bg-gray-50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
@@ -249,7 +245,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Popular Tourist Circuits */}
       <section className="py-24 bg-dark-950 text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
@@ -303,7 +298,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Final Call to Action */}
       <section className="py-20 bg-primary-500 text-dark-950 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-5xl font-serif font-black mb-6">
