@@ -3,12 +3,11 @@ export interface LocationSuggestion {
   region: string;
   state: string;
   category: 'Airport' | 'Hill Station & Nature' | 'Temple & Heritage' | 'Coastal & Beach' | 'City & Hub' | 'Outstation India';
-  priority: number; // 1 = Karnataka priority, 2 = Major India
+  priority: number;
   keywords?: string[];
 }
 
 export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
-  // --- KARNATAKA AIRPORTS & MAJOR TRANSIT HUBS ---
   {
     name: 'Kempegowda International Airport (BLR), Bengaluru',
     region: 'Devanahalli, Bengaluru',
@@ -66,7 +65,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['shimoga airport', 'kuvempu airport']
   },
 
-  // --- BENGALURU & SURROUNDINGS ---
   {
     name: 'Bengaluru (Bangalore City Center / MG Road)',
     region: 'Bengaluru Urban',
@@ -172,7 +170,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['kgf', 'antaragange', 'mulbagal', 'malur', 'bangarpet']
   },
 
-  // --- MYSURU, MANDYA & CHAMARAJANAGAR ---
   {
     name: 'Mysuru (Mysore Palace / City Center)',
     region: 'Mysuru District',
@@ -246,7 +243,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['tibetan monastery', 'golden temple', 'kushalnagar', 'periyapatna']
   },
 
-  // --- MALNAD & HILL STATIONS (COORG, CHIKKAMAGALURU, HASSAN, SHIVAMOGGA) ---
   {
     name: 'Coorg / Madikeri (Kodagu)',
     region: 'Kodagu District',
@@ -344,7 +340,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['sigandur', 'kodachadri', 'kollur', 'sagara', 'launch']
   },
 
-  // --- COASTAL KARNATAKA (DAKSHINA KANNADA, UDUPI, UTTARA KANNADA) ---
   {
     name: 'Mangaluru (Mangalore City)',
     region: 'Dakshina Kannada',
@@ -442,7 +437,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['sirsi', 'yana', 'sahasralinga', 'unchalli falls', 'sathodi falls', 'magod falls', 'yellapur', 'siddapur', 'mundgod']
   },
 
-  // --- CENTRAL & NORTH KARNATAKA ---
   {
     name: 'Hampi (UNESCO World Heritage Site) & Hosapete',
     region: 'Vijayanagara District',
@@ -564,7 +558,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
     keywords: ['yadgir', 'shahapur', 'shorapur', 'narayanpur dam']
   },
 
-  // --- POPULAR NEIGHBORING & SOUTH INDIA OUTSTATION DESTINATIONS ---
   {
     name: 'Ooty (Udhagamandalam) & Coonoor',
     region: 'Nilgiris',
@@ -754,7 +747,6 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
 export function getSmartLocationSuggestions(query: string, limit = 10): LocationSuggestion[] {
   const trimmed = query.trim().toLowerCase();
 
-  // When input is empty, show top Karnataka popular hubs first
   if (!trimmed) {
     return KARNATAKA_AND_INDIA_LOCATIONS.filter((loc) => loc.priority === 1).slice(0, 8);
   }
@@ -767,7 +759,6 @@ export function getSmartLocationSuggestions(query: string, limit = 10): Location
 
     let score = 0;
 
-    // Exact or starts-with match on name gets highest score
     if (nameLower.startsWith(trimmed)) {
       score += 120;
     } else if (
@@ -778,21 +769,18 @@ export function getSmartLocationSuggestions(query: string, limit = 10): Location
       score += 75;
     }
 
-    // Match in keywords (e.g., typing 'b' or 'bl' or 'co' or 'my')
     if (keywords.some((kw) => kw.toLowerCase().startsWith(trimmed))) {
       score += 90;
     } else if (keywords.some((kw) => kw.toLowerCase().includes(trimmed))) {
       score += 60;
     }
 
-    // Match in region or state
     if (regionLower.startsWith(trimmed) || stateLower.startsWith(trimmed)) {
       score += 50;
     } else if (regionLower.includes(trimmed) || stateLower.includes(trimmed)) {
       score += 30;
     }
 
-    // Boost Karnataka locations so Karnataka always appears prominently first
     if (score > 0 && loc.state === 'Karnataka') {
       score += 35;
     }

@@ -11,7 +11,6 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   loading?: boolean;
 }
 
-// Convert normal button props to motion.button props
 type MotionButtonProps = HTMLMotionProps<"button"> & ButtonProps;
 
 export const Button = forwardRef<HTMLButtonElement, MotionButtonProps>(

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -17,9 +16,9 @@
 }
 
 @theme {
-  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
-  --font-serif: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
 
   --color-ink: #0b2a35;
   --color-lagoon: #13606b;
@@ -68,7 +67,7 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
     color: var(--ink);
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -113,6 +112,9 @@
 /* SVG Scene Animations */
 .cab-drive {
   animation: drive 26s linear infinite;
+}
+.cab-drive-mobile {
+  animation: driveMobile 7.5s linear infinite;
 }
 .wheel-spin {
   transform-box: fill-box;
@@ -181,6 +183,10 @@
   from { transform: translateX(-200px); }
   to { transform: translateX(1640px); }
 }
+@keyframes driveMobile {
+  from { transform: translateX(-180px); }
+  to { transform: translateX(600px); }
+}
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -193,7 +199,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cab-drive, .wheel-spin, .marquee-track, .ping-dot {
+  html {
+    scroll-behavior: auto;
+  }
+  .cab-drive,
+  .cab-drive-mobile,
+  .wheel-spin,
+  .marquee-track,
+  .ping-dot,
+  .road-lines,
+  .taxi-drive-across,
+  .pin-bounce,
+  .taxi-chassis,
+  .shimmer-teal::after {
     animation: none;
   }
 }

@@ -1,8 +1,17 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '../lib/siteUrl';
+import { TRAVEL_GUIDES } from '../data/guidesData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://shrinikatravels.com';
+  const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString();
+
+  const guideEntries: MetadataRoute.Sitemap = TRAVEL_GUIDES.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}`,
+    lastModified: guide.publishedDate,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
 
   return [
     {
@@ -45,14 +54,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/homestays/scenic-homestay`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/homestays/private-rented-house`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guides`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...guideEntries,
     {
       url: `${baseUrl}/about`,
       lastModified: currentDate,
@@ -85,4 +101,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 }
-

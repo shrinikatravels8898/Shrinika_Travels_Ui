@@ -183,7 +183,7 @@ export function LegalPageContent({ title }: LegalPageContentProps) {
                   </a>
                   <div className="inline-flex items-center gap-2 text-gray-400">
                     <MapPin className="w-4 h-4 text-gray-400" />
-                    <span>Murudeshwar, Karnataka 581350</span>
+                    <span>Bastimakki, Doddbalse, Murdesawar, Bailur, Karnataka 581350</span>
                   </div>
                 </div>
                 <div className="mt-4 text-xs text-gray-400">

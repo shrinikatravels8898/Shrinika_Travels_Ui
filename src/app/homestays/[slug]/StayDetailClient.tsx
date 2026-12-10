@@ -6,19 +6,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
   Star,
-  Users,
-  Bed,
-  Bath,
   Check,
   Phone,
   Clock,
-  Car,
   ChevronRight,
   MessageCircle,
   ShieldCheck,
-  Calendar,
   Sparkles,
-  ArrowRight,
   Share2,
   CheckCircle2,
 } from 'lucide-react';
@@ -38,6 +32,8 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
   const [guestCount, setGuestCount] = useState('2');
   const [includeCab, setIncludeCab] = useState(true);
   const [copiedShare, setCopiedShare] = useState(false);
+
+  const today = new Date().toISOString().split('T')[0];
 
   const activePhoto = stay.images[selectedPhotoIndex] || stay.images[0];
   const selectedRoom =
@@ -189,6 +185,8 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                     <img
                       src={img.url}
                       alt={img.caption}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -213,10 +211,11 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-2">
+                  <label htmlFor="stay-room-select" className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-2">
                     Select Room / Villa Setup
                   </label>
                   <select
+                    id="stay-room-select"
                     value={selectedRoomId}
                     onChange={(e) => setSelectedRoomId(e.target.value)}
                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-dark-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white"
@@ -231,12 +230,14 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="stay-checkin" className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
                       Check-in
                     </label>
                     <div className="relative">
                       <input
+                        id="stay-checkin"
                         type="date"
+                        min={today}
                         value={checkInDate}
                         onChange={(e) => setCheckInDate(e.target.value)}
                         className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs text-dark-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -245,12 +246,14 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="stay-checkout" className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
                       Check-out
                     </label>
                     <div className="relative">
                       <input
+                        id="stay-checkout"
                         type="date"
+                        min={checkInDate || today}
                         value={checkOutDate}
                         onChange={(e) => setCheckOutDate(e.target.value)}
                         className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs text-dark-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -260,10 +263,11 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="stay-guests" className="block text-xs font-bold text-dark-900 uppercase tracking-wider mb-1.5">
                     Total Guests
                   </label>
                   <select
+                    id="stay-guests"
                     value={guestCount}
                     onChange={(e) => setGuestCount(e.target.value)}
                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-dark-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -377,15 +381,18 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5" role="radiogroup" aria-label="Room configuration options">
                 {stay.roomConfigurations.map((room) => {
                   const isSelected = selectedRoomId === room.id;
 
                   return (
-                    <div
+                    <button
                       key={room.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
                       onClick={() => setSelectedRoomId(room.id)}
-                      className={`p-6 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+                      className={`text-left p-6 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
                         isSelected
                           ? 'border-primary-500 bg-primary-50/30 shadow-md'
                           : 'border-gray-200 bg-gray-50 hover:border-gray-300'
@@ -395,18 +402,18 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                         <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-gray-200 text-dark-900 inline-block mb-3">
                           {room.capacity}
                         </span>
-                        <h4 className="font-serif font-bold text-dark-950 text-lg mb-2">
+                        <h3 className="font-serif font-bold text-dark-950 text-lg mb-2">
                           {room.name}
-                        </h4>
+                        </h3>
                         <p className="text-gray-600 text-xs leading-relaxed mb-4">
                           {room.description}
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-gray-200/60 flex items-center justify-between">
+                      <div className="pt-4 border-t border-gray-200/60 flex items-center justify-between w-full">
                         <div>
                           <span className="text-xs text-emerald-700 font-bold block">
-                            ✓ Station Pickup & Vessels
+                            ✓ Station Pickup &amp; Vessels
                           </span>
                           <span className="text-[11px] text-gray-500">Inquire for Dates</span>
                         </div>
@@ -420,7 +427,7 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                           {isSelected ? 'Selected' : 'Select'}
                         </span>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -593,6 +600,8 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
                     <img
                       src={other.heroImage}
                       alt={other.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full bg-primary-500 text-dark-950">
