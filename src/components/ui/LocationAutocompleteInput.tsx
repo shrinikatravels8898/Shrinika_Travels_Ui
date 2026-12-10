@@ -6,6 +6,19 @@ import {
   LocationSuggestion,
 } from '../../data/indianLocations';
 
+interface NominatimPlace {
+  name?: string;
+  display_name?: string;
+  address?: {
+    state?: string;
+    city?: string;
+    town?: string;
+    village?: string;
+    county?: string;
+    state_district?: string;
+  };
+}
+
 interface LocationAutocompleteInputProps {
   value: string;
   onChange: (value: string) => void;
@@ -32,7 +45,6 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
 
   const localSuggestions = getSmartLocationSuggestions(value, 8);
 
-  // Also fetch live India/Karnataka places from OpenStreetMap Nominatim for any specific street/village/town in Karnataka & India
   useEffect(() => {
     const query = value.trim();
     if (query.length < 2) {
@@ -53,9 +65,9 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
           },
         });
         if (!res.ok) return;
-        const data = await res.json();
+        const data: unknown = await res.json();
         if (Array.isArray(data)) {
-          const mapped: LocationSuggestion[] = data.map((item: any) => {
+          const mapped: LocationSuggestion[] = (data as NominatimPlace[]).map((item) => {
             const addr = item.address || {};
             const state = addr.state || 'India';
             const cityOrDistrict =
@@ -82,7 +94,6 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
           setRemoteSuggestions(mapped);
         }
       } catch {
-        // Ignore abort or network errors gracefully; curated smart dataset is always instant
       }
     }, 220);
 
@@ -92,7 +103,6 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
     };
   }, [value]);
 
-  // Combine curated instant results (Karnataka prioritized) with live OSM India results without duplicates
   const combinedSuggestions = React.useMemo(() => {
     const seen = new Set<string>();
     const list: LocationSuggestion[] = [];
@@ -116,7 +126,6 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
       }
     }
 
-    // Ensure Karnataka results stay on top
     return list.sort((a, b) => a.priority - b.priority);
   }, [localSuggestions, remoteSuggestions]);
 
@@ -177,7 +186,6 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
     }
   };
 
-  // Highlight matching characters in suggestion title
   const renderHighlightedText = (text: string, highlight: string) => {
     const trimmed = highlight.trim();
     if (!trimmed) return <span>{text}</span>;
@@ -248,7 +256,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
                 <li
                   key={`${item.name}-${idx}`}
                   onMouseDown={(e) => {
-                    e.preventDefault(); // Prevent input blur before click registers
+                    e.preventDefault();
                     handleSelect(item);
                   }}
                   onMouseEnter={() => setActiveIndex(idx)}

@@ -35,6 +35,14 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <>
       <header
@@ -51,7 +59,6 @@ export const Header = () => {
             isScrolled ? "py-2.5" : "py-4"
           )}
         >
-          {/* Logo */}
           <Link
             href="/"
             className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
@@ -84,7 +91,6 @@ export const Header = () => {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links (Strictly Single Line, no text wrapping) */}
           <nav
             aria-label="Main"
             className="hidden lg:flex items-center gap-1 xl:gap-2 font-medium text-[14px] xl:text-[15px] whitespace-nowrap shrink-0"
@@ -112,7 +118,6 @@ export const Header = () => {
             })}
           </nav>
 
-          {/* Right Action Buttons */}
           <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
             <a
               href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab.%20Please%20share%20the%20details%20and%20pricing."
@@ -123,8 +128,8 @@ export const Header = () => {
               <span className="whitespace-nowrap">Book a cab</span>
             </a>
 
-            {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden btn-ghost w-10 h-10 p-0 rounded-xl flex items-center justify-center shrink-0"
               aria-label="Open menu"
@@ -149,7 +154,6 @@ export const Header = () => {
           </div>
         </div>
 
-        {/* Scroll Progress Bar */}
         <div
           className={cn(
             "absolute left-0 bottom-0 h-[3px] bg-[#f5a300] origin-left transition-opacity duration-300",
@@ -162,11 +166,11 @@ export const Header = () => {
         />
       </header>
 
-      {/* Mobile Navigation Drawer */}
       <div
+        aria-hidden={!mobileMenuOpen}
         className={cn(
-          "lg:hidden fixed inset-x-0 top-0 z-40 bg-[#0b2a35]/98 backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] pt-24 px-6 pb-8 shadow-2xl border-b border-[#245462]",
-          mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+          "lg:hidden fixed inset-x-0 top-0 z-40 bg-[#0b2a35]/98 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)] pt-24 px-6 pb-8 shadow-2xl border-b border-[#245462]",
+          mobileMenuOpen ? "translate-y-0 visible pointer-events-auto" : "-translate-y-full invisible pointer-events-none"
         )}
       >
         <div className="flex flex-col space-y-1">

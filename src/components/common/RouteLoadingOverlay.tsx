@@ -7,34 +7,43 @@ import { TaxiPageLoader } from './TaxiPageLoader';
 function RouteLoadingOverlayInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const currentRoute = `${pathname}?${searchParams?.toString() || ''}`;
+  const prevRouteRef = useRef(currentRoute);
+
   const [isLoading, setIsLoading] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
   const loadingStartTimeRef = useRef<number>(0);
-  const minDisplayDuration = 450; // ms minimum to prevent abrupt flashing
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const minDisplayDuration = 450;
 
-  // Watch for route completion
   useEffect(() => {
-    if (isLoading) {
-      const elapsed = Date.now() - loadingStartTimeRef.current;
-      const remainingTime = Math.max(0, minDisplayDuration - elapsed);
+    if (prevRouteRef.current === currentRoute) return;
+    prevRouteRef.current = currentRoute;
 
-      const fadeTimer = setTimeout(() => {
-        setIsFadingOut(true);
-        const hideTimer = setTimeout(() => {
-          setIsLoading(false);
-          setIsFadingOut(false);
-        }, 280); // matches transition-opacity duration
-        return () => clearTimeout(hideTimer);
-      }, remainingTime);
+    if (!isLoading) return;
 
-      return () => clearTimeout(fadeTimer);
-    }
-  }, [pathname, searchParams]);
+    const elapsed = Date.now() - loadingStartTimeRef.current;
+    const remainingTime = Math.max(0, minDisplayDuration - elapsed);
 
-  // Intercept navigation link clicks
+    const fadeTimer = setTimeout(() => {
+      setIsFadingOut(true);
+      hideTimerRef.current = setTimeout(() => {
+        setIsLoading(false);
+        setIsFadingOut(false);
+      }, 280);
+    }, remainingTime);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = null;
+      }
+    };
+  }, [currentRoute, isLoading]);
+
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
-      // Find closest anchor
       const target = e.target as HTMLElement;
       const anchor = target.closest('a') as HTMLAnchorElement | null;
 
@@ -43,7 +52,6 @@ function RouteLoadingOverlayInner() {
       const href = anchor.getAttribute('href');
       const targetAttr = anchor.getAttribute('target');
 
-      // Skip non-links, external links, anchor hash links, new tabs, and modifier keys
       if (
         !href ||
         href.startsWith('#') ||
@@ -59,7 +67,6 @@ function RouteLoadingOverlayInner() {
         return;
       }
 
-      // Check if it's an internal route
       try {
         const url = new URL(anchor.href, window.location.href);
         const isInternal = url.origin === window.location.origin;
@@ -71,7 +78,6 @@ function RouteLoadingOverlayInner() {
           setIsLoading(true);
         }
       } catch {
-        // Ignore invalid URLs
       }
     };
 
@@ -90,19 +96,21 @@ function RouteLoadingOverlayInner() {
     };
   }, []);
 
-  // Safety fallback: if navigation takes too long or errors out, clear after 5s
   useEffect(() => {
-    if (isLoading) {
-      const safetyTimeout = setTimeout(() => {
-        setIsFadingOut(true);
-        setTimeout(() => {
-          setIsLoading(false);
-          setIsFadingOut(false);
-        }, 280);
-      }, 5000);
+    if (!isLoading) return;
+    let innerTimer: ReturnType<typeof setTimeout> | null = null;
+    const safetyTimeout = setTimeout(() => {
+      setIsFadingOut(true);
+      innerTimer = setTimeout(() => {
+        setIsLoading(false);
+        setIsFadingOut(false);
+      }, 280);
+    }, 5000);
 
-      return () => clearTimeout(safetyTimeout);
-    }
+    return () => {
+      clearTimeout(safetyTimeout);
+      if (innerTimer) clearTimeout(innerTimer);
+    };
   }, [isLoading]);
 
   if (!isLoading) return null;
@@ -126,4 +134,3 @@ export function RouteLoadingOverlay() {
     </Suspense>
   );
 }
-

@@ -1,24 +1,26 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Phone, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from "react";
+import { Phone, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export const FloatingQuickContact: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
   return (
@@ -26,17 +28,15 @@ export const FloatingQuickContact: React.FC = () => {
       ref={containerRef}
       className="fixed bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-auto select-none"
     >
-      {/* Speed Dial Expanded Options */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 12, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             className="flex flex-col items-end gap-2.5 mb-1"
           >
-            {/* Option 1: Direct Call */}
             <a
               href="tel:+917353837847"
               onClick={() => setIsOpen(false)}
@@ -52,7 +52,6 @@ export const FloatingQuickContact: React.FC = () => {
               </span>
             </a>
 
-            {/* Option 2: WhatsApp Chat */}
             <a
               href="https://wa.me/917353837847?text=Hello%20Shrinika%20Travels,%20I%20would%20like%20to%20book%20a%20cab%20/%20tour."
               target="_blank"
@@ -77,16 +76,17 @@ export const FloatingQuickContact: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* The Single Trigger Floating Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close contact options' : 'Open 24/7 contact options'}
+        aria-label={
+          isOpen ? "Close contact options" : "Open 24/7 contact options"
+        }
         className={`group relative flex items-center justify-center gap-2.5 rounded-full shadow-2xl transition-all duration-300 cursor-pointer active:scale-95 ${
           isOpen
-            ? 'w-12 h-12 sm:w-14 sm:h-14 bg-[#08202a] text-white border-2 border-[#f5a300] shadow-black/50'
-            : 'h-12 px-4 sm:h-14 sm:px-5 bg-gradient-to-r from-[#0b2a35] via-[#103d4d] to-[#0b2a35] text-white border-2 border-[#f5a300] shadow-xl shadow-black/40 hover:scale-105 hover:border-[#ffb71f]'
+            ? "w-12 h-12 sm:w-14 sm:h-14 bg-[#08202a] text-white border-2 border-[#f5a300] shadow-black/50"
+            : "h-12 px-4 sm:h-14 sm:px-5 bg-gradient-to-r from-[#0b2a35] via-[#103d4d] to-[#0b2a35] text-white border-2 border-[#f5a300] shadow-xl shadow-black/40 hover:scale-105 hover:border-[#ffb71f]"
         }`}
       >
         {isOpen ? (
@@ -94,13 +94,10 @@ export const FloatingQuickContact: React.FC = () => {
         ) : (
           <>
             <div className="relative flex items-center justify-center">
-              <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5a300] transition-transform duration-300 group-hover:rotate-12" />
+              <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5a300] transition-transform duration-300 group-hover:rotate-17" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#34d399] rounded-full animate-ping opacity-80" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#34d399] rounded-full" />
             </div>
-            <span className="font-serif font-black text-xs sm:text-sm tracking-wide text-white whitespace-nowrap">
-              Need Help? <span className="text-[#f5a300]">Contact</span>
-            </span>
           </>
         )}
       </button>

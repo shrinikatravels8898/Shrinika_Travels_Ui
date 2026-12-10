@@ -1,4 +1,4 @@
-import { Vehicle, Testimonial } from '../types';
+import { Vehicle } from '../types';
 
 export const VEHICLES: Vehicle[] = [
   {
@@ -126,33 +126,81 @@ export const VEHICLES: Vehicle[] = [
       Doors: '4',
     },
   },
-];
-
-export const TESTIMONIALS: Testimonial[] = [
   {
-    id: 't-1',
-    name: 'Shelby Blake',
-    city: 'New York',
-    rating: 5,
-    review: 'We used your taxi service for the first time after seeing good reports online. Very efficient, and smart driver with a very clean vehicle. We want to say a big thank you for excellent service and we would definitely recommend to friends and family and use your service again. You are the best, keep it going that way.',
-    date: '2023-10-15',
+    id: 'tata-tigor',
+    slug: 'tata-tigor',
+    name: 'Tata Tigor',
+    category: 'town',
+    images: ['/images/suzuki_dzire_sedan_1791655389614.jpg'],
+    logo: 'https://api.iconify.design/simple-icons/tata.svg?color=%231a1a1a',
+    passengerCapacity: 4,
+    luggageCapacity: 2,
+    hasAC: true,
+    features: ['5-Star Safety', 'Spacious Boot', 'Budget Friendly'],
+    description: 'Safe and economical Tata Tigor compact sedan ideal for local Murudeshwar rides, railway pickups, and budget outstation trips.',
+    pricing: {
+      baseRate: 4.00,
+      perKm: 1.80,
+      hourly: 22,
+      airportTransfer: 42,
+      outstation: 1.70,
+    },
+    specs: {
+      Transmission: 'Manual',
+      Fuel: 'Petrol / CNG',
+      Doors: '4',
+    },
   },
   {
-    id: 't-2',
-    name: 'John Smith',
-    city: 'Boston',
-    rating: 5,
-    review: 'Always on time and very professional. The app makes booking a breeze. I particularly appreciate the fixed pricing to the airport so there are never any surprises.',
-    date: '2023-11-02',
+    id: 'hyundai-verna',
+    slug: 'hyundai-verna',
+    name: 'Hyundai Verna',
+    category: 'town',
+    images: ['/images/toyota_etios_sedan_1791655421795.jpg'],
+    logo: 'https://api.iconify.design/simple-icons/hyundai.svg?color=%231a1a1a',
+    passengerCapacity: 4,
+    luggageCapacity: 3,
+    hasAC: true,
+    features: ['Sleek Sedan', 'Chilled AC', 'Smooth Highway Ride'],
+    description: 'Comfortable and stylish Hyundai Verna sedan for smooth highway cruising, airport transfers, and coastal sightseeing.',
+    pricing: {
+      baseRate: 4.50,
+      perKm: 2.10,
+      hourly: 28,
+      airportTransfer: 48,
+      outstation: 1.90,
+    },
+    specs: {
+      Transmission: 'Manual / Automatic',
+      Fuel: 'Petrol / Diesel',
+      Doors: '4',
+    },
   },
   {
-    id: 't-3',
-    name: 'Alice Johnson',
-    city: 'Chicago',
-    rating: 4,
-    review: 'Great service overall. The driver was courteous and helped with the luggage. The vehicle was spotless. Only giving 4 stars because the app glitched once, but the ride itself was perfect.',
-    date: '2023-12-10',
-  }
+    id: 'tata-tiago',
+    slug: 'tata-tiago',
+    name: 'Tata Tiago',
+    category: 'town',
+    images: ['/images/suzuki_dzire_sedan_1791655389614.jpg'],
+    logo: 'https://api.iconify.design/simple-icons/tata.svg?color=%231a1a1a',
+    passengerCapacity: 4,
+    luggageCapacity: 2,
+    hasAC: true,
+    features: ['Compact Hatchback', 'Easy City Parking', 'High Mileage'],
+    description: 'Nimble and affordable Tata Tiago hatchback, perfect for solo travelers, couples, and quick temple or beach drops.',
+    pricing: {
+      baseRate: 3.80,
+      perKm: 1.70,
+      hourly: 20,
+      airportTransfer: 40,
+      outstation: 1.60,
+    },
+    specs: {
+      Transmission: 'Manual',
+      Fuel: 'Petrol / CNG',
+      Doors: '4',
+    },
+  },
 ];
 
 export const SERVICE_AREAS = ['Murudeshwar', 'Gokarna', 'Udupi', 'Mangaluru', 'Bengaluru', 'Mysuru'];
