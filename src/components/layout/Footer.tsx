@@ -32,7 +32,7 @@ export const Footer = () => {
               href="https://www.instagram.com/murdeshwar_travels8898?utm_source=qr&bqrl=eHFxNGZrNWczZnM%3D"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Follow Shrinika Travels on Instagram"
+              aria-label="Follow Shrinika Travels on the Instagram"
               className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-white/10 hover:bg-primary-500 text-white hover:text-dark-950 text-xs font-bold transition-colors border border-white/15"
             >
               <Instagram className="w-7 h-7" />
