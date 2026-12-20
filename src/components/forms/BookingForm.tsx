@@ -10,6 +10,7 @@ import { Select } from '../ui/Select';
 import { Button } from '../ui/Button';
 import { LocationAutocompleteInput } from '../ui/LocationAutocompleteInput';
 import { useBookingStore } from '../../store/useBookingStore';
+import { getCurrentLocalDate, getCurrentLocalTime } from '../../lib/utils';
 import { Calendar, Clock, Car, Phone, CheckCircle2 } from 'lucide-react';
 
 const bookingSchema = z.object({
@@ -39,8 +40,10 @@ export const BookingForm = ({ variant = 'default' }: { variant?: 'default' | 'tr
     defaultValues: {
       pickup: currentBooking.pickup || '',
       drop: currentBooking.drop || '',
-      date: currentBooking.date ? new Date(currentBooking.date).toISOString().split('T')[0] : '',
-      time: currentBooking.time || '',
+      date: currentBooking.date
+        ? getCurrentLocalDate(new Date(currentBooking.date))
+        : getCurrentLocalDate(),
+      time: currentBooking.time || getCurrentLocalTime(),
       passengers: '',
       vehicleCategoryId: currentBooking.vehicleCategoryId || requestedCategory || '',
     },

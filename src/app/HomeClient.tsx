@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { AutoImageSlider } from "@/components/ui/AutoImageSlider";
+import { LocationAutocompleteInput } from "@/components/ui/LocationAutocompleteInput";
+import { getCurrentLocalDate, getCurrentLocalTime } from "@/lib/utils";
 import Link from "next/link";
 import {
   Car,
@@ -27,8 +29,8 @@ export function HomeClient() {
   >("Airport transfer");
   const [fromLocation, setFromLocation] = useState("");
   const [toLocation, setToLocation] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [date, setDate] = useState(() => getCurrentLocalDate());
+  const [time, setTime] = useState(() => getCurrentLocalTime());
   const [cabType, setCabType] = useState("Sedan");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<{
@@ -260,7 +262,7 @@ export function HomeClient() {
           </g>
         </svg>
 
-        <div className="relative z-10 max-w-[1240px] mx-auto px-6 pt-32 pb-6 lg:pb-36 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-6 lg:pb-36 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-center">
           <div>
             <p className="inline-flex items-center gap-2 text-[14px] text-[#cfe3e4] mb-5 px-3.5 py-1.5 border border-[#3a7580]/50 rounded-full bg-[#0b2a35]/60 backdrop-blur-sm">
               <span className="w-2.5 h-2.5 rounded-full bg-[#34d399] ping-dot" />
@@ -303,268 +305,74 @@ export function HomeClient() {
             </ul>
           </div>
 
-          <form
-            id="book"
-            onSubmit={handleSubmit}
-            noValidate
-            className="bg-white text-[#0b2a35] rounded-[24px] p-6 sm:p-7 shadow-[0_30px_60px_-20px_rgba(0,19,26,0.6)] border border-[#d5e2e1]"
-          >
-            <h2 className="font-serif font-bold text-[22px] leading-tight mb-1 text-[#0b2a35]">
-              Check your fare
-            </h2>
-            <p className="text-[14px] text-[#5b6b70] mb-4">
-              All-inclusive quote. Tolls and driver charges included.
-            </p>
-
-            <div
-              className="relative grid grid-cols-3 bg-[#f2f7f6] border border-[#d5e2e1] p-1 rounded-[14px] mb-4"
-              role="radiogroup"
-              aria-label="Trip type"
-            >
-              <div
-                className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-[10px] bg-[#0b2a35] transition-transform duration-400 ease-[cubic-bezier(.2,.8,.2,1)]"
-                style={{
-                  transform:
-                    tripType === "Airport transfer"
-                      ? "translateX(0%)"
-                      : tripType === "Outstation"
-                        ? "translateX(100%)"
-                        : "translateX(200%)",
-                }}
+          <div className="bg-white/95 backdrop-blur-md text-[#0b2a35] rounded-[24px] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,19,26,0.6)] border border-[#d5e2e1]">
+            <div className="relative h-44 sm:h-48 w-full overflow-hidden">
+              <img
+                src="/images/homestay-1.jpg"
+                alt="Shrinika Homestay Murdeshwar"
+                className="w-full h-full object-cover"
               />
-              <button
-                type="button"
-                role="radio"
-                aria-checked={tripType === "Airport transfer"}
-                onClick={() => setTripType("Airport transfer")}
-                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
-                  tripType === "Airport transfer"
-                    ? "text-white"
-                    : "text-[#5b6b70] hover:text-[#0b2a35]"
-                }`}
-              >
-                Airport
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={tripType === "Outstation"}
-                onClick={() => setTripType("Outstation")}
-                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
-                  tripType === "Outstation"
-                    ? "text-white"
-                    : "text-[#5b6b70] hover:text-[#0b2a35]"
-                }`}
-              >
-                Outstation
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={tripType === "Local sightseeing"}
-                onClick={() => setTripType("Local sightseeing")}
-                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
-                  tripType === "Local sightseeing"
-                    ? "text-white"
-                    : "text-[#5b6b70] hover:text-[#0b2a35]"
-                }`}
-              >
-                Local trip
-              </button>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b2a35]/80 via-[#0b2a35]/20 to-transparent" />
+              <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0b2a35] bg-[#f5a300] px-3 py-1 rounded-full shadow">
+                  <Key className="w-3 h-3" />
+                  <span>Shrinika Homestay · Murdeshwar</span>
+                </span>
+                <span className="text-[11px] font-semibold text-white bg-[#0b2a35]/75 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
+                  Visited by 100+ families
+                </span>
+              </div>
+            </div>
+            <div className="p-6 sm:p-7 space-y-4">
+
+            <div>
+              <h2 className="font-serif font-extrabold text-[24px] sm:text-[28px] leading-tight text-[#0b2a35] mb-2">
+                Stay Near Murdeshwar Beach &amp; Temple
+              </h2>
+              <p className="text-[14px] sm:text-[15px] text-[#5b6b70] leading-relaxed">
+                Cozy family homestay &amp; private gated villa with AC bedrooms,
+                homemade Karavali meals, self-cooking kitchen, and free station
+                pickup &amp; drop.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="home-pickup"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Pickup location
-                </label>
-                <input
-                  id="home-pickup"
-                  type="text"
-                  value={fromLocation}
-                  onChange={(e) => {
-                    setFromLocation(e.target.value);
-                    if (errors.from)
-                      setErrors((prev) => ({ ...prev, from: false }));
-                  }}
-                  placeholder="Hotel, beach or landmark in Murudeshwar"
-                  aria-invalid={errors.from ? "true" : "false"}
-                  className={`w-full h-12 rounded-[12px] border ${
-                    errors.from
-                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
-                      : "border-[#d5e2e1]"
-                  } bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
-                />
+            <div className="grid grid-cols-2 gap-2.5 text-[13px] font-medium text-[#0b2a35]">
+              <div className="flex items-center gap-2 bg-[#f2f7f6] px-3 py-2.5 rounded-xl border border-[#d5e2e1]">
+                <Check className="w-4 h-4 text-[#13606b] shrink-0" />
+                <span>2–3 BHK AC Rooms</span>
               </div>
-
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="home-drop"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Drop location
-                </label>
-                <input
-                  id="home-drop"
-                  type="text"
-                  value={toLocation}
-                  onChange={(e) => {
-                    setToLocation(e.target.value);
-                    if (errors.to)
-                      setErrors((prev) => ({ ...prev, to: false }));
-                  }}
-                  placeholder="City, airport or destination"
-                  aria-invalid={errors.to ? "true" : "false"}
-                  className={`w-full h-12 rounded-[12px] border ${
-                    errors.to
-                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
-                      : "border-[#d5e2e1]"
-                  } bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
-                />
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  {[
-                    "Mangaluru Airport",
-                    "Gokarna",
-                    "Goa",
-                    "Bengaluru",
-                    "Jog Falls",
-                  ].map((dest) => (
-                    <button
-                      key={dest}
-                      type="button"
-                      onClick={() => handleChipClick(dest)}
-                      className="border border-[#d5e2e1] bg-transparent text-[#0b2a35] rounded-full px-3 py-1 text-[12px] font-medium hover:border-[#13606b] hover:bg-[#f2f7f6] hover:-translate-y-0.5 transition-all cursor-pointer"
-                    >
-                      {dest}
-                    </button>
-                  ))}
-                </div>
+              <div className="flex items-center gap-2 bg-[#f2f7f6] px-3 py-2.5 rounded-xl border border-[#d5e2e1]">
+                <Utensils className="w-4 h-4 text-[#13606b] shrink-0" />
+                <span>Homemade Meals</span>
               </div>
-
-              <div>
-                <label
-                  htmlFor="home-date"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Date
-                </label>
-                <input
-                  id="home-date"
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
-                />
+              <div className="flex items-center gap-2 bg-[#f2f7f6] px-3 py-2.5 rounded-xl border border-[#d5e2e1]">
+                <Car className="w-4 h-4 text-[#13606b] shrink-0" />
+                <span>Free Station Pickup</span>
               </div>
-
-              <div>
-                <label
-                  htmlFor="home-time"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Time
-                </label>
-                <input
-                  id="home-time"
-                  type="time"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-cab-type"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Cab type
-                </label>
-                <select
-                  id="home-cab-type"
-                  value={cabType}
-                  onChange={(e) => setCabType(e.target.value)}
-                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
-                >
-                  <option value="Sedan">Sedan (Dzire / Etios 4 Pax)</option>
-                  <option value="SUV">SUV (Ertiga 6 Pax)</option>
-                  <option value="Innova Crysta">
-                    Innova Crysta (7 Pax Luxury)
-                  </option>
-                  <option value="Tempo Traveller">
-                    Tempo Traveller (12-16 Pax)
-                  </option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-phone"
-                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
-                >
-                  Phone or WhatsApp
-                </label>
-                <div
-                  className={`flex items-center h-12 rounded-[12px] border overflow-hidden ${
-                    errors.phone
-                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
-                      : "border-[#d5e2e1]"
-                  } bg-[#f2f7f6] focus-within:border-[#13606b] focus-within:ring-4 focus-within:ring-[#13606b]/20 transition-all`}
-                >
-                  <span className="px-3 h-full flex items-center bg-[#e2eceb] text-[#0b2a35] font-bold text-[14px] border-r border-[#d5e2e1] select-none shrink-0">
-                    +91
-                  </span>
-                  <input
-                    id="home-phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => {
-                      const digits = e.target.value
-                        .replace(/\D/g, "")
-                        .slice(0, 10);
-                      setPhone(digits);
-                      if (errors.phone)
-                        setErrors((prev) => ({ ...prev, phone: false }));
-                    }}
-                    placeholder="10-digit number"
-                    inputMode="numeric"
-                    maxLength={10}
-                    pattern="[0-9]{10}"
-                    aria-invalid={errors.phone ? "true" : "false"}
-                    className="w-full h-full bg-transparent text-[#0b2a35] px-3 text-[15px] focus:outline-none font-medium"
-                  />
-                </div>
+              <div className="flex items-center gap-2 bg-[#f2f7f6] px-3 py-2.5 rounded-xl border border-[#d5e2e1]">
+                <Waves className="w-4 h-4 text-[#13606b] shrink-0" />
+                <span>Near Beach &amp; Temple</span>
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="btn-main w-full h-[54px] rounded-[12px] mt-4 text-[16px] sm:text-[17px] font-extrabold uppercase tracking-wide cursor-pointer flex items-center justify-center gap-2"
-            >
-              <MessageCircle className="w-5 h-5 text-[#2a1c00]" />
-              <span>Get my fare on WhatsApp</span>
-            </button>
-
-            <p
-              className="mt-3 text-[13px] text-[#5b6b70] text-center"
-              role="status"
-            >
-              {statusMsg}{" "}
-              {lastWaUrl && (
-                <a
-                  href={lastWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline font-semibold text-[#13606b]"
-                >
-                  Open WhatsApp
-                </a>
-              )}
-            </p>
-          </form>
+            <div className="pt-1 flex flex-col sm:flex-row gap-3">
+              <a
+                href="tel:+919187833413"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[12px] bg-[#f5a300] hover:bg-[#e09500] text-[#0b2a35] font-bold text-[14px] shadow-md transition-all hover:-translate-y-0.5"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call Homestay: +91 91878 33413</span>
+              </a>
+              <Link
+                href="/homestays"
+                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[12px] bg-[#0b2a35] hover:bg-[#13606b] text-white font-bold text-[14px] transition-all"
+              >
+                <span>Book to Get 10% Off</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            </div>
+          </div>
         </div>
 
         <div
@@ -735,16 +543,6 @@ export function HomeClient() {
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/fleet"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#0b2a35] text-white font-bold text-[14px] hover:bg-[#13606b] transition-colors shadow-sm"
-          >
-            <span>Show More Vehicles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
         <div className="flex gap-4 marquee-track shrink-0" aria-hidden="true">
           {[
             "Murudeshwar → Gokarna (54 km)",
@@ -796,19 +594,299 @@ export function HomeClient() {
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/fleet"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#0b2a35] text-white font-bold text-[14px] hover:bg-[#13606b] transition-colors shadow-sm"
-          >
-            <span>Show More Vehicles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-24 pb-8" id="services">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {[
+            { label: "Book Cab in Murdeshwar", href: "/get-a-cab" },
+            { label: "1 BHK AC & Non-AC Homestay", href: "/homestays/scenic-homestay" },
+            { label: "Beachside Villa Arrangements", href: "/homestays/private-rented-house" },
+            { label: "Mangaluru & Goa Airport Taxi", href: "/services" },
+            { label: "Gokarna & Jog Falls Tour Packages", href: "/packages" },
+            { label: "10% Off Direct Stay Booking", href: "/homestays" },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#d5e2e1] text-[#0b2a35] text-[13px] font-semibold hover:border-[#13606b] hover:bg-[#f2f7f6] hover:-translate-y-0.5 transition-all shadow-xs"
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#13606b]" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4" id="quick-fare">
+        <div className="rounded-[28px] bg-gradient-to-br from-[#0b2a35] via-[#103845] to-[#13606b] p-6 sm:p-10 shadow-2xl border border-[#1d4f5c] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 text-white space-y-4">
+            <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-[#f5a300] bg-[#f5a300]/15 px-3 py-1 rounded-full">
+              Instant Quote · Zero Hidden Fees
+            </span>
+            <h2 className="font-serif font-extrabold text-[28px] sm:text-[36px] leading-tight text-white">
+              Plan Your Cab &amp; Get an Instant Fare
+            </h2>
+            <p className="text-[15px] text-[#cfe3e4] leading-relaxed">
+              Enter your pickup, drop, and travel time to receive an all-inclusive quote on WhatsApp—tolls, state permits, and driver bata included.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2 text-[13px] text-[#cfe3e4]">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full">
+                <Check className="w-4 h-4 text-[#f5a300]" /> No surge pricing
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full">
+                <Check className="w-4 h-4 text-[#f5a300]" /> 24/7 Murdeshwar dispatch
+              </span>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+          <form
+            id="book"
+            onSubmit={handleSubmit}
+            noValidate
+            className="bg-white text-[#0b2a35] rounded-[24px] p-6 sm:p-7 shadow-[0_30px_60px_-20px_rgba(0,19,26,0.6)] border border-[#d5e2e1]"
+          >
+            <h2 className="font-serif font-bold text-[22px] leading-tight mb-1 text-[#0b2a35]">
+              Check your fare
+            </h2>
+            <p className="text-[14px] text-[#5b6b70] mb-4">
+              All-inclusive quote. Tolls and driver charges included.
+            </p>
+
+            <div
+              className="relative grid grid-cols-3 bg-[#f2f7f6] border border-[#d5e2e1] p-1 rounded-[14px] mb-4"
+              role="radiogroup"
+              aria-label="Trip type"
+            >
+              <div
+                className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-[10px] bg-[#0b2a35] transition-transform duration-400 ease-[cubic-bezier(.2,.8,.2,1)]"
+                style={{
+                  transform:
+                    tripType === "Airport transfer"
+                      ? "translateX(0%)"
+                      : tripType === "Outstation"
+                        ? "translateX(100%)"
+                        : "translateX(200%)",
+                }}
+              />
+              <button
+                type="button"
+                role="radio"
+                aria-checked={tripType === "Airport transfer"}
+                onClick={() => setTripType("Airport transfer")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Airport transfer"
+                    ? "text-white"
+                    : "text-[#5b6b70] hover:text-[#0b2a35]"
+                }`}
+              >
+                Airport
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={tripType === "Outstation"}
+                onClick={() => setTripType("Outstation")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Outstation"
+                    ? "text-white"
+                    : "text-[#5b6b70] hover:text-[#0b2a35]"
+                }`}
+              >
+                Outstation
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={tripType === "Local sightseeing"}
+                onClick={() => setTripType("Local sightseeing")}
+                className={`relative py-2 text-center text-[13px] sm:text-[14px] font-bold rounded-[10px] transition-colors z-10 cursor-pointer ${
+                  tripType === "Local sightseeing"
+                    ? "text-white"
+                    : "text-[#5b6b70] hover:text-[#0b2a35]"
+                }`}
+              >
+                Local trip
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="home-pickup"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Pickup location
+                </label>
+                <LocationAutocompleteInput
+                  id="home-pickup"
+                  value={fromLocation}
+                  onChange={(val) => {
+                    setFromLocation(val);
+                    if (errors.from)
+                      setErrors((prev) => ({ ...prev, from: false }));
+                  }}
+                  placeholder="Hotel, beach or landmark in Murudeshwar"
+                  error={errors.from ? "Pickup location is required" : undefined}
+                  className={`h-12 rounded-[12px] border ${
+                    errors.from
+                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
+                      : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] text-[#0b2a35] text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="home-drop"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Drop location
+                </label>
+                <LocationAutocompleteInput
+                  id="home-drop"
+                  value={toLocation}
+                  onChange={(val) => {
+                    setToLocation(val);
+                    if (errors.to)
+                      setErrors((prev) => ({ ...prev, to: false }));
+                  }}
+                  placeholder="City, airport or destination"
+                  error={errors.to ? "Drop location is required" : undefined}
+                  className={`h-12 rounded-[12px] border ${
+                    errors.to
+                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
+                      : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] text-[#0b2a35] text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium`}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-date"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Date
+                </label>
+                <input
+                  id="home-date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-time"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Time
+                </label>
+                <input
+                  id="home-time"
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-cab-type"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Cab type
+                </label>
+                <select
+                  id="home-cab-type"
+                  value={cabType}
+                  onChange={(e) => setCabType(e.target.value)}
+                  className="w-full h-12 rounded-[12px] border border-[#d5e2e1] bg-[#f2f7f6] text-[#0b2a35] px-3.5 text-[15px] focus:outline-none focus:border-[#13606b] focus:ring-4 focus:ring-[#13606b]/20 transition-all font-medium"
+                >
+                  <option value="Sedan">Sedan (Dzire / Etios 4 Pax)</option>
+                  <option value="SUV">SUV (Ertiga 6 Pax)</option>
+                  <option value="Innova Crysta">
+                    Innova Crysta (7 Pax Luxury)
+                  </option>
+                  <option value="Tempo Traveller">
+                    Tempo Traveller (12-16 Pax)
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-phone"
+                  className="block text-[13px] font-semibold mb-1 text-[#5b6b70]"
+                >
+                  Phone or WhatsApp
+                </label>
+                <div
+                  className={`flex items-center h-12 rounded-[12px] border overflow-hidden ${
+                    errors.phone
+                      ? "border-[#e5484d] ring-1 ring-[#e5484d]"
+                      : "border-[#d5e2e1]"
+                  } bg-[#f2f7f6] focus-within:border-[#13606b] focus-within:ring-4 focus-within:ring-[#13606b]/20 transition-all`}
+                >
+                  <span className="px-3 h-full flex items-center bg-[#e2eceb] text-[#0b2a35] font-bold text-[14px] border-r border-[#d5e2e1] select-none shrink-0">
+                    +91
+                  </span>
+                  <input
+                    id="home-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => {
+                      const digits = e.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+                      setPhone(digits);
+                      if (errors.phone)
+                        setErrors((prev) => ({ ...prev, phone: false }));
+                    }}
+                    placeholder="10-digit number"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    aria-invalid={errors.phone ? "true" : "false"}
+                    className="w-full h-full bg-transparent text-[#0b2a35] px-3 text-[15px] focus:outline-none font-medium"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="btn-main w-full h-[54px] rounded-[12px] mt-4 text-[16px] sm:text-[17px] font-extrabold uppercase tracking-wide cursor-pointer flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-5 h-5 text-[#2a1c00]" />
+              <span>Get my fare on WhatsApp</span>
+            </button>
+
+            <p
+              className="mt-3 text-[13px] text-[#5b6b70] text-center"
+              role="status"
+            >
+              {statusMsg}{" "}
+              {lastWaUrl && (
+                <a
+                  href={lastWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold text-[#13606b]"
+                >
+                  Open WhatsApp
+                </a>
+              )}
+            </p>
+          </form>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1440px] mx-auto px-6 pt-24 pb-8" id="services">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
             <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
@@ -904,7 +982,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8" id="fleet">
+      <section className="max-w-[1440px] mx-auto px-6 pt-16 pb-8" id="fleet">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
@@ -1111,7 +1189,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-20 pb-8" id="packages">
+      <section className="max-w-[1440px] mx-auto px-6 pt-20 pb-8" id="packages">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] mb-2 text-[#0b2a35]">
@@ -1319,19 +1397,9 @@ export function HomeClient() {
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/fleet"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#0b2a35] text-white font-bold text-[14px] hover:bg-[#13606b] transition-colors shadow-sm"
-          >
-            <span>Show More Vehicles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+      <section className="max-w-[1440px] mx-auto px-6 pt-16 pb-8">
         <div className="rounded-[28px] bg-white border border-[#d5e2e1] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
           <div className="lg:col-span-7">
             <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-3">
@@ -1405,7 +1473,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+      <section className="max-w-[1440px] mx-auto px-6 pt-16 pb-8">
         <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] mb-2 text-[#0b2a35]">
           Coastal Adventures &amp; Bike Rentals
         </h2>
@@ -1509,19 +1577,9 @@ export function HomeClient() {
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/fleet"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#0b2a35] text-white font-bold text-[14px] hover:bg-[#13606b] transition-colors shadow-sm"
-          >
-            <span>Show More Vehicles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
+      <section className="max-w-[1440px] mx-auto px-6 pt-16 pb-8">
         <h2 className="font-serif font-extrabold text-[32px] sm:text-[44px] leading-[1.1] mb-2 text-[#0b2a35]">
           What travelers say
         </h2>
@@ -1639,19 +1697,9 @@ export function HomeClient() {
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/fleet"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#0b2a35] text-white font-bold text-[14px] hover:bg-[#13606b] transition-colors shadow-sm"
-          >
-            <span>Show More Vehicles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </section>
 
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8" id="faq">
+      <section className="max-w-[1440px] mx-auto px-6 pt-16 pb-8" id="faq">
         <div className="text-center mb-12">
           <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#13606b] bg-[#13606b]/10 px-3 py-1 rounded-full mb-2">
             Clear Answers &amp; Booking Help
@@ -1707,7 +1755,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      <div className="max-w-[1240px] mx-auto px-6 pt-16 pb-20">
+      <div className="max-w-[1440px] mx-auto px-6 pt-16 pb-20">
         <div className="rounded-[28px] bg-gradient-to-r from-[#0b2a35] to-[#13606b] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
             <h2 className="font-serif font-extrabold text-[28px] sm:text-[38px] leading-[1.1] mb-2 text-white">

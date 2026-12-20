@@ -247,7 +247,7 @@ export function ServicesClient() {
           <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-dark-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 w-full text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -278,7 +278,7 @@ export function ServicesClient() {
       </section>
 
       <section className="py-24 bg-gray-50 relative z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">WHAT WE OFFER</span>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">Comprehensive Travel Solutions</h2>
@@ -397,7 +397,7 @@ export function ServicesClient() {
       </section>
 
       <section className="py-24 bg-white relative overflow-hidden border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">CURATED ITINERARIES</span>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">Popular Outstation &amp; Pilgrimage Packages</h2>
@@ -484,7 +484,7 @@ export function ServicesClient() {
       </section>
 
       <section className="py-24 bg-gray-50 relative overflow-hidden border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">OUR MODERN FLEET</span>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">Well-Maintained, Sanitized Vehicles</h2>
@@ -548,7 +548,7 @@ export function ServicesClient() {
       </section>
 
       <section className="py-20 bg-dark-950 relative overflow-hidden text-white border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="bg-gradient-to-r from-primary-950/60 via-dark-900 to-primary-950/60 p-8 sm:p-12 rounded-3xl border border-primary-500/30 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
             <div className="max-w-2xl text-left">
               <span className="text-primary-500 font-bold tracking-widest uppercase text-xs block mb-2">
@@ -584,7 +584,7 @@ export function ServicesClient() {
       </section>
 
       <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">SIMPLE &amp; FAST</span>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold text-dark-950 mb-4">How Your Booking Works</h2>

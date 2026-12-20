@@ -55,7 +55,7 @@ export const Header = () => {
       >
         <div
           className={cn(
-            "flex items-center justify-between gap-4 max-w-[1240px] mx-auto px-4 sm:px-6 transition-all duration-300 flex-nowrap",
+            "flex items-center justify-between gap-4 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300 flex-nowrap",
             isScrolled ? "py-2.5" : "py-4"
           )}
         >

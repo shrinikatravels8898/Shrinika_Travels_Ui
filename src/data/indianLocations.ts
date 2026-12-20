@@ -744,11 +744,59 @@ export const KARNATAKA_AND_INDIA_LOCATIONS: LocationSuggestion[] = [
   }
 ];
 
+const MURDESHWAR_AREA_TERMS = [
+  'murdeshwar',
+  'bhatkal',
+  'honnavar',
+  'kumta',
+  'gokarna',
+  'idagunji',
+  'kollur',
+  'byndoor',
+  'maravanthe',
+  'kundapura',
+  'udupi',
+  'karwar',
+  'jog falls',
+  'sirsi',
+  'yellapur',
+  'dandeli',
+  'mangaluru',
+  'uttara kannada',
+  'udupi district',
+];
+
+function getMurdeshwarProximityBoost(loc: LocationSuggestion): number {
+  const haystack = `${loc.name} ${loc.region} ${(loc.keywords || []).join(' ')}`.toLowerCase();
+  if (haystack.includes('murdeshwar')) return 80;
+  if (
+    haystack.includes('bhatkal') ||
+    haystack.includes('honnavar') ||
+    haystack.includes('idagunji') ||
+    haystack.includes('gokarna') ||
+    haystack.includes('kumta') ||
+    haystack.includes('kollur')
+  ) {
+    return 55;
+  }
+  if (MURDESHWAR_AREA_TERMS.some((term) => haystack.includes(term))) {
+    return 35;
+  }
+  return 0;
+}
+
 export function getSmartLocationSuggestions(query: string, limit = 10): LocationSuggestion[] {
   const trimmed = query.trim().toLowerCase();
 
   if (!trimmed) {
-    return KARNATAKA_AND_INDIA_LOCATIONS.filter((loc) => loc.priority === 1).slice(0, 8);
+    return [...KARNATAKA_AND_INDIA_LOCATIONS]
+      .filter((loc) => loc.priority === 1 || getMurdeshwarProximityBoost(loc) > 0)
+      .sort((a, b) => {
+        const boostDiff = getMurdeshwarProximityBoost(b) - getMurdeshwarProximityBoost(a);
+        if (boostDiff !== 0) return boostDiff;
+        return a.priority - b.priority;
+      })
+      .slice(0, Math.min(limit, 8));
   }
 
   const scored = KARNATAKA_AND_INDIA_LOCATIONS.map((loc) => {
@@ -783,6 +831,10 @@ export function getSmartLocationSuggestions(query: string, limit = 10): Location
 
     if (score > 0 && loc.state === 'Karnataka') {
       score += 35;
+    }
+
+    if (score > 0) {
+      score += getMurdeshwarProximityBoost(loc);
     }
 
     return { loc, score };

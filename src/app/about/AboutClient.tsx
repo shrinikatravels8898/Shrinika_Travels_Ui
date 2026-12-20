@@ -86,7 +86,7 @@ export function AboutClient() {
           <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-dark-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 w-full text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export function AboutClient() {
       </section>
 
       <section className="bg-dark-950 border-b border-primary-500/30 py-10 relative z-20 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {STATS.map((stat, idx) => {
               const Icon = stat.icon;
@@ -136,7 +136,7 @@ export function AboutClient() {
       </section>
 
       <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -211,7 +211,7 @@ export function AboutClient() {
       </section>
 
       <section className="py-24 bg-gray-50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +252,7 @@ export function AboutClient() {
       </section>
 
       <section className="py-24 bg-dark-950 text-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <div>
               <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">DESTINATIONS WE SERVE</span>

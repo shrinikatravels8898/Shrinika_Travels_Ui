@@ -20,21 +20,25 @@ interface NominatimPlace {
 }
 
 interface LocationAutocompleteInputProps {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
   name?: string;
   placeholder?: string;
+  required?: boolean;
   error?: string;
   className?: string;
 }
 
 export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps> = ({
+  id,
   value,
   onChange,
   onBlur,
   name,
   placeholder,
+  required,
   error,
   className,
 }) => {
@@ -55,7 +59,7 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&addressdetails=1&limit=5&q=${encodeURIComponent(
+        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&addressdetails=1&limit=5&viewbox=74.0,13.5,75.2,14.8&q=${encodeURIComponent(
           query
         )}`;
         const res = await fetch(url, {
@@ -213,9 +217,11 @@ export const LocationAutocompleteInput: React.FC<LocationAutocompleteInputProps>
           <MapPin className="h-5 w-5 text-gray-400" />
         </div>
         <input
+          id={id}
           type="text"
           name={name}
           value={value}
+          required={required}
           autoComplete="off"
           placeholder={placeholder}
           onFocus={() => setIsOpen(true)}

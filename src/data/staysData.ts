@@ -19,36 +19,54 @@ export const STAYS_DATA: Stay[] = [
     startingPrice: "Best Rates on Request",
     priceUnit: "Contact for Availability & Dates",
     guestCapacity: "Up to 6–8 Guests",
-    bedroomCount: "2 to 3 Deluxe AC Bedrooms",
+    bedroomCount: "3 Rooms (1 BHK · Deluxe AC & Non-AC)",
     bathroomCount: "Attached Bathrooms with 24/7 Geysers",
     heroImage: "/images/shrinika_01.jpeg",
     images: [
+      {
+        url: "/images/homestay-rooms/room-3-ac.jpg",
+        caption: "1 BHK Deluxe AC Bedroom with Wooden Ceiling & Warm Lighting",
+        category: "bedroom",
+      },
+      {
+        url: "/images/homestay-rooms/room-1.jpg",
+        caption: "1 BHK Deluxe Room with Fresh Linens & Attached Bath",
+        category: "bedroom",
+      },
+      {
+        url: "/images/homestay-rooms/room-2.jpg",
+        caption: "Spacious 1 BHK Non-AC / AC Room for Families",
+        category: "bedroom",
+      },
+      {
+        url: "/images/homestay-rooms/room-4.jpg",
+        caption: "Bright & Airy 1 BHK Room with Window View",
+        category: "bedroom",
+      },
+      {
+        url: "/images/homestay-rooms/bath-1.jpg",
+        caption: "Modern Attached Bathroom with LED Mirror",
+        category: "bathroom",
+      },
+      {
+        url: "/images/homestay-rooms/bath-2.jpg",
+        caption: "Clean & Hygienic Attached Western Bathroom",
+        category: "bathroom",
+      },
       {
         url: "/images/homestay-1.jpg",
         caption: "Scenic Greenery & Garden Exterior with Sea Breeze",
         category: "exterior",
       },
       {
-        url: "/images/homestay_cozy_bedroom_1791654092190.jpg",
-        caption: "Deluxe Air-Conditioned Bedroom with Balcony View",
-        category: "bedroom",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=1200",
-        caption:
-          "Peaceful Nature Balcony & Morning Tea Sitout with Coastal Breeze",
-        category: "view",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1200",
-        caption: "Family Living Area & Indoor Seating",
+        url: "/images/homestay-rooms/utility-washbasin.jpg",
+        caption: "Clean Washbasin & Utility Counter Area",
         category: "interior",
       },
       {
-        url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1200",
-        caption:
-          "Kitchen Equipped with Gas Stove & Cooking Vessels for Self-Cooking",
-        category: "kitchen",
+        url: "/images/homestay-rooms/terrace-balcony.jpg",
+        caption: "Spacious Open Terrace & Evening Sitout with Coconut Grove View",
+        category: "exterior",
       },
     ],
     summary:
@@ -209,12 +227,12 @@ export const STAYS_DATA: Stay[] = [
     id: "private-rented-house",
     slug: "private-rented-house",
     type: "rented-house",
-    title: "Shrinika Furnished Private Villa & Rented House",
+    title: "Beachside Villa & Custom Stay Arrangements",
     subtitle:
-      "100% Privacy · Modular Kitchen with Cooking Vessels · Near Beach",
+      "Curated Partner Villas Near Beach · Group Stays · Complete Arrangement",
     tagline:
-      "Spacious independent home with station pickup, self-cooking setup & private lawn",
-    badge: "100% Private Gated Villa",
+      "We help arrange verified beachside villas, group stays, and custom accommodations near Murdeshwar Beach",
+    badge: "Beachside Villa Arrangements",
     location: "Murudeshwar Coastal Corridor, Karnataka",
     address:
       "Near Murudeshwar Beach Approach Road, Murudeshwar, Karnataka 581350",

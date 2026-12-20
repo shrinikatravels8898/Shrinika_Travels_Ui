@@ -40,13 +40,19 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
     stay.roomConfigurations.find((r) => r.id === selectedRoomId) ||
     stay.roomConfigurations[0];
 
-  const handleShare = () => {
-    if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href);
-      setCopiedShare(true);
-      setTimeout(() => setCopiedShare(false), 2500);
-    }
+  const [shareOpen, setShareOpen] = useState(false);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiedShare(true);
+    setTimeout(() => setCopiedShare(false), 2500);
   };
+
+  const getShareUrl = () =>
+    typeof window !== 'undefined' ? window.location.href : '';
+
+  const getShareText = () =>
+    `Check out ${stay.title} in Murdeshwar — Shrinika Travels`;
 
   const generateWhatsAppUrl = () => {
     const text = [
@@ -66,7 +72,7 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
       <div className="bg-dark-950 text-white pt-28 pb-12 border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center space-x-2 text-xs text-gray-400 mb-6 flex-wrap">
             <Link href="/" className="hover:text-primary-400 transition-colors">
               Home
@@ -107,24 +113,71 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={handleShare}
-                className="px-4 py-2.5 rounded-xl bg-dark-900 text-gray-300 border border-gray-800 hover:text-white hover:border-gray-600 transition-all text-xs font-bold flex items-center gap-2"
-              >
-                {copiedShare ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-400">Link Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-4 h-4" />
-                    <span>Share Property</span>
-                  </>
+            <div className="flex items-center gap-3 shrink-0 relative">
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShareOpen((prev) => !prev)}
+                  className="px-4 py-2.5 rounded-xl bg-dark-900 text-gray-300 border border-gray-800 hover:text-white hover:border-gray-600 transition-all text-xs font-bold flex items-center gap-2 cursor-pointer"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span>Share Property</span>
+                </button>
+
+                {shareOpen && (
+                  <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white text-dark-950 shadow-2xl border border-gray-200 p-2 z-50">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(`${getShareText()} ${getShareUrl()}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShareOpen(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-emerald-50 text-dark-900 transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 text-emerald-600" />
+                      <span>Share on WhatsApp</span>
+                    </a>
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShareOpen(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-blue-50 text-dark-900 transition-colors"
+                    >
+                      <Share2 className="w-4 h-4 text-blue-600" />
+                      <span>Share on Facebook</span>
+                    </a>
+                    <a
+                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(getShareText())}&url=${encodeURIComponent(getShareUrl())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShareOpen(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-gray-100 text-dark-900 transition-colors"
+                    >
+                      <Share2 className="w-4 h-4 text-gray-800" />
+                      <span>Share on X</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleCopyLink();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-gray-100 text-dark-900 transition-colors cursor-pointer"
+                    >
+                      {copiedShare ? (
+                        <>
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                          <span className="text-emerald-600">Link Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="w-4 h-4 text-gray-500" />
+                          <span>Copy Link</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 )}
-              </button>
+              </div>
 
               <a
                 href="tel:7353837847"
@@ -499,44 +552,23 @@ export function StayDetailClient({ stay, otherStays }: StayDetailClientProps) {
             </section>
 
             <section className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-200/80 shadow-sm">
-              <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-serif font-bold text-dark-950">
                     Guest Reviews & Ratings
                   </h2>
-                  <div className="flex items-center gap-2 mt-1">
-                    <div className="flex text-primary-500">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-primary-500" />
-                      ))}
-                    </div>
-                    <span className="font-bold text-dark-900 text-sm">{stay.rating} out of 5</span>
-                    <span className="text-xs text-gray-400">({stay.reviewCount} reviews)</span>
-                  </div>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Read verified guest feedback and ratings on Google.
+                  </p>
                 </div>
-              </div>
-
-              <div className="space-y-6">
-                {stay.reviews.map((rev, idx) => (
-                  <div key={idx} className="p-6 rounded-2xl bg-gray-50 border border-gray-100">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h4 className="font-bold text-dark-950 text-sm">{rev.author}</h4>
-                        <span className="text-xs text-gray-400">
-                          {rev.location} • {rev.date}
-                        </span>
-                      </div>
-                      <div className="flex text-primary-500">
-                        {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-primary-500" />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
-                      "{rev.comment}"
-                    </p>
-                  </div>
-                ))}
+                <a
+                  href="https://www.google.com/search?q=Shrinika+Homestay+Murdeshwar&stick=H4sIAAAAAAAA_-NgU1I1qDBOSko2MTc2MTIxTEoxTTK3MqhItTQ2NzUyNrY0SkqzAMosYpUJzijKzMvMTlTwyM9NLS5JrFTwLS1KSS3OKE8sAgA4oEC4SAAAAA&hl=en&mat=CVlTpsBYCQdcElcB88OiL1BaGrFq3bjNKG8ETaqpFguAKLFmLvN1QBFFv_lX7MHdjNhhldEFV694L0EKUrbDy38jc3YjauEG-vGz4tx33qJroThjwlouJPOogBUep6rZKO0&authuser=0&ved=1t:350944#mpd=~6631279253120242521/customers/reviews"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-dark-950 text-white hover:bg-primary-500 hover:text-dark-950 font-bold text-xs sm:text-sm transition-colors shrink-0"
+                >
+                  View Google Reviews
+                </a>
               </div>
             </section>
           </div>

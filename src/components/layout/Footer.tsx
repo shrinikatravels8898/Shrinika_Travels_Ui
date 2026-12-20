@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Instagram } from "lucide-react";
 export const Footer = () => {
   return (
     <footer className="bg-dark-950 pt-20 pb-10 text-white border-t-4 border-primary-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
             <Link href="/" className="flex items-center space-x-3 mb-6 group">
@@ -133,10 +133,21 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+        <div className="pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-between items-center gap-2 text-sm text-gray-500">
           <p>
             Shrinika Travels &copy; {new Date().getFullYear()}. All Rights
             Reserved.
+          </p>
+          <p>
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://elaries-digital-studio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
+            >
+              Elaris
+            </a>
           </p>
         </div>
       </div>
