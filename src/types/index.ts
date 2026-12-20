@@ -74,7 +74,7 @@ export interface StayAmenityCategory {
 export interface StayImage {
   url: string;
   caption: string;
-  category: 'exterior' | 'interior' | 'bedroom' | 'kitchen' | 'view';
+  category: 'exterior' | 'interior' | 'bedroom' | 'kitchen' | 'view' | 'bathroom';
 }
 
 export interface Stay {
