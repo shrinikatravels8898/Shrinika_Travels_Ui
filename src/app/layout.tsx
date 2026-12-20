@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Hanken_Grotesk, Bricolage_Grotesque } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
@@ -9,16 +9,16 @@ import { FloatingQuickContact } from '../components/common/FloatingQuickContact'
 import { MotionConfigProvider } from '../components/common/MotionConfigProvider';
 import { SITE_URL } from '../lib/siteUrl';
 
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const hankenGrotesk = localFont({
+  src: './fonts/HankenGrotesk.ttf',
+  weight: '400 700',
   variable: '--font-hanken',
   display: 'swap',
 });
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+const bricolageGrotesque = localFont({
+  src: './fonts/BricolageGrotesque.ttf',
+  weight: '600 800',
   variable: '--font-bricolage',
   display: 'swap',
 });
