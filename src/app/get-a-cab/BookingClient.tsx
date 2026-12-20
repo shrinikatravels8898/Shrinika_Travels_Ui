@@ -3,6 +3,8 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
+import { LocationAutocompleteInput } from "@/components/ui/LocationAutocompleteInput";
+import { getCurrentLocalDate, getCurrentLocalTime } from "@/lib/utils";
 import {
   Car,
   Plane,
@@ -222,7 +224,7 @@ function QueryParamSync({
 }
 
 export function BookingClient() {
-  const today = new Date().toISOString().split("T")[0];
+  const today = getCurrentLocalDate();
 
   const [tripCategory, setTripCategory] =
     useState<TripCategoryId>("outstation");
@@ -230,7 +232,7 @@ export function BookingClient() {
   const [pickup, setPickup] = useState("");
   const [drop, setDrop] = useState("");
   const [pickupDate, setPickupDate] = useState(today);
-  const [pickupTime, setPickupTime] = useState("");
+  const [pickupTime, setPickupTime] = useState(() => getCurrentLocalTime());
   const [returnDate, setReturnDate] = useState("");
   const [selectedVehicle, setSelectedVehicle] = useState("sedan");
   const [passengers, setPassengers] = useState("1–4 Pax");
@@ -346,7 +348,7 @@ export function BookingClient() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(245,163,0,0.12)_0,transparent_60%)] pointer-events-none" />
         <div className="absolute -bottom-16 left-0 right-0 h-24 bg-[#f2f7f6] rounded-t-[3rem] z-10" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -500,30 +502,14 @@ export function BookingClient() {
                   <MapPin className="w-4 h-4 text-[#f5a300]" />
                   <span>Pickup Location (Where should we pick you up?)</span>
                 </label>
-                <input
+                <LocationAutocompleteInput
                   id="booking-pickup"
-                  type="text"
                   required
                   value={pickup}
-                  onChange={(e) => setPickup(e.target.value)}
+                  onChange={setPickup}
                   placeholder="e.g. Murudeshwar Railway Station, Hotel, or Beach"
-                  className="w-full h-12 px-4 rounded-xl border border-gray-300 bg-gray-50/50 text-dark-950 font-medium text-sm focus:bg-white focus:border-[#13606b] focus:ring-2 focus:ring-[#13606b]/20 outline-none transition-all"
+                  className="h-12 rounded-xl border border-gray-300 bg-gray-50/50 text-dark-950 font-medium text-sm focus:bg-white focus:border-[#13606b] focus:ring-2 focus:ring-[#13606b]/20 outline-none transition-all"
                 />
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[11px] font-semibold text-gray-400">
-                    Popular:
-                  </span>
-                  {POPULAR_PICKUPS.map((p) => (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => setPickup(p)}
-                      className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 hover:bg-[#13606b] hover:text-white text-gray-600 transition-colors cursor-pointer"
-                    >
-                      {p.split("(")[0]}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <div className="space-y-2">
@@ -534,30 +520,14 @@ export function BookingClient() {
                   <Navigation className="w-4 h-4 text-[#13606b]" />
                   <span>Drop Destination (Where are you heading?)</span>
                 </label>
-                <input
+                <LocationAutocompleteInput
                   id="booking-drop"
-                  type="text"
                   required
                   value={drop}
-                  onChange={(e) => setDrop(e.target.value)}
+                  onChange={setDrop}
                   placeholder="e.g. Mangaluru Airport, Gokarna, Goa, Jog Falls"
-                  className="w-full h-12 px-4 rounded-xl border border-gray-300 bg-gray-50/50 text-dark-950 font-medium text-sm focus:bg-white focus:border-[#13606b] focus:ring-2 focus:ring-[#13606b]/20 outline-none transition-all"
+                  className="h-12 rounded-xl border border-gray-300 bg-gray-50/50 text-dark-950 font-medium text-sm focus:bg-white focus:border-[#13606b] focus:ring-2 focus:ring-[#13606b]/20 outline-none transition-all"
                 />
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[11px] font-semibold text-gray-400">
-                    Destinations:
-                  </span>
-                  {POPULAR_DROPS.slice(0, 5).map((d) => (
-                    <button
-                      key={d.name}
-                      type="button"
-                      onClick={() => setDrop(d.name)}
-                      className="text-[11px] px-2.5 py-1 rounded-full bg-gray-100 hover:bg-[#13606b] hover:text-white text-gray-600 transition-colors cursor-pointer"
-                    >
-                      {d.name.split("(")[0]}
-                    </button>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -871,7 +841,7 @@ export function BookingClient() {
         </div>
       </section>
 
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-12">
+      <section className="py-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-12">
         <div className="text-center mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-[#13606b] block mb-2">
             TRANSPARENT TARIFF &amp; ROUTE GUIDE
@@ -940,7 +910,7 @@ export function BookingClient() {
       </section>
 
       <section className="py-16 bg-[#0b2a35] text-white relative overflow-hidden mb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-[#f5a300] block mb-2">
               WHY THOUSANDS OF TRAVELERS TRUST US

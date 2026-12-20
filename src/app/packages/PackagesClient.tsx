@@ -207,7 +207,7 @@ export function PackagesClient() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(245,163,0,0.12)_0,transparent_60%)] pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#f2f7f6] rounded-t-[2.5rem] z-10" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -262,7 +262,7 @@ export function PackagesClient() {
         </div>
       </section>
 
-      <section className="relative z-20 pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
+      <section className="relative z-20 pt-6 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredPackages.map((pkg) => (
             <motion.div
@@ -358,7 +358,7 @@ export function PackagesClient() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
         <div className="rounded-3xl bg-gradient-to-r from-[#0b2a35] to-[#13606b] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center lg:text-left">
             <span className="text-xs font-bold uppercase tracking-widest text-[#f5a300] block">

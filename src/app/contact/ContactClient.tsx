@@ -96,7 +96,7 @@ export function ContactClient() {
           <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-dark-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 w-full text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -126,7 +126,7 @@ export function ContactClient() {
         </div>
       </section>
 
-      <section className="relative z-30 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <section className="relative z-30 -mt-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {CONTACT_HIGHLIGHTS.map((item, idx) => {
             const Icon = item.icon;
@@ -165,7 +165,7 @@ export function ContactClient() {
       </section>
 
       <section className="py-24 relative z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             <motion.div
               initial="hidden"

@@ -161,7 +161,7 @@ export function FleetClient() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(245,163,0,0.12)_0,transparent_60%)] pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#f2f7f6] rounded-t-[2.5rem] z-10" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -216,7 +216,7 @@ export function FleetClient() {
         </div>
       </section>
 
-      <section className="relative z-20 pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
+      <section className="relative z-20 pt-6 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredCabs.map((cab) => (
             <motion.div
@@ -317,7 +317,7 @@ export function FleetClient() {
         </div>
       </section>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-16">
+      <section className="py-12 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-16">
         <div className="text-center mb-10">
           <span className="text-xs font-bold uppercase tracking-widest text-[#13606b] block mb-2">
             SIDE-BY-SIDE COMPARISON
@@ -376,7 +376,7 @@ export function FleetClient() {
       </section>
 
       <section className="py-16 bg-[#0b2a35] text-white relative overflow-hidden mb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-[#f5a300] block mb-2">
               UNCOMPROMISED SAFETY STANDARDS
@@ -433,7 +433,7 @@ export function FleetClient() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
         <div className="rounded-3xl bg-gradient-to-r from-[#0b2a35] via-[#10333f] to-[#0b2a35] text-white p-8 sm:p-12 border border-[#f5a300]/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-bold uppercase tracking-widest text-[#f5a300] block">

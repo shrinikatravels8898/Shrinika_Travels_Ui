@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface AutoImageSliderProps {
   images: string[];
@@ -17,6 +17,14 @@ export function AutoImageSlider({
 }: AutoImageSliderProps) {
   const [index, setIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const goTo = (nextIndex: number) => {
+    setIndex((curr) => {
+      setPrevIndex(curr);
+      return (nextIndex + images.length) % images.length;
+    });
+  };
 
   useEffect(() => {
     if (images.length <= 1) return;
@@ -29,8 +37,30 @@ export function AutoImageSlider({
     return () => clearInterval(timer);
   }, [images.length, intervalMs]);
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null || images.length <= 1) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const diff = touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(diff) > 35) {
+      if (diff > 0) {
+        goTo(index + 1);
+      } else {
+        goTo(index - 1);
+      }
+    }
+  };
+
   return (
-    <div className="relative w-full h-full overflow-hidden">
+    <div
+      className="relative w-full h-full overflow-hidden touch-pan-y"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       {images.map((src, i) => {
         const isCurrent = i === index;
         const isPrevious = i === prevIndex && prevIndex !== index;

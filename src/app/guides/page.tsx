@@ -72,7 +72,7 @@ export default function GuidesPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(245,163,0,0.12)_0,transparent_60%)] pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#f2f7f6] rounded-t-[2.5rem] z-10" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0b2a35]/80 border border-[#f5a300]/40 text-[#cfe3e4] text-xs font-bold tracking-widest uppercase mb-4">
             <BookOpen className="w-3.5 h-3.5 text-[#f5a300]" />
             <span>COASTAL KARNATAKA TRAVEL DESK · UTTARA KANNADA</span>
@@ -88,7 +88,7 @@ export default function GuidesPage() {
         </div>
       </section>
 
-      <section className="relative z-20 pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-16">
+      <section className="relative z-20 pt-8 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {TRAVEL_GUIDES.map((guide) => (
             <article
@@ -138,7 +138,7 @@ export default function GuidesPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full mb-20">
         <div className="rounded-3xl bg-white border border-[#d5e2e1] p-8 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           <Link href="/packages" className="p-5 rounded-2xl bg-[#f2f7f6] border border-[#d5e2e1] hover:border-[#f5a300] transition-all flex items-start gap-3">
             <Compass className="w-6 h-6 text-[#f5a300] shrink-0 mt-0.5" />

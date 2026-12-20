@@ -20,7 +20,7 @@ export const TaxiPageLoader: React.FC<TaxiPageLoaderProps> = ({
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(19,96,107,0.35)_0,transparent_70%)] pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1240px] w-full mx-auto px-6 pt-6 flex items-center justify-between">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 pt-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shadow-md shadow-[#f5a300]/20 border border-white/80 bg-white p-0.5 shrink-0">
             <img

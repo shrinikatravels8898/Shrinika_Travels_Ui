@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -22,6 +23,7 @@ import { STAYS_DATA } from '../../data/staysData';
 import { StayType } from '../../types';
 
 export function HomestaysClient() {
+  const router = useRouter();
   const [selectedFilter, setSelectedFilter] = useState<'all' | StayType>('all');
 
   const filteredStays =
@@ -43,7 +45,7 @@ export function HomestaysClient() {
           <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/85 to-dark-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -98,7 +100,7 @@ export function HomestaysClient() {
       </section>
 
       <section className="bg-white py-12 border-b border-gray-100 sticky top-16 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <span className="text-primary-600 font-bold tracking-widest uppercase text-xs block mb-1">
@@ -152,7 +154,7 @@ export function HomestaysClient() {
       </section>
 
       <section className="py-20 bg-gray-50 flex-grow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           {filteredStays.map((stay, idx) => {
             const isReversed = idx % 2 === 1;
 
@@ -163,7 +165,8 @@ export function HomestaysClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-xl hover:shadow-2xl transition-all duration-300"
+                onClick={() => router.push(`/homestays/${stay.slug}`)}
+                className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                   <div
@@ -192,9 +195,7 @@ export function HomestaysClient() {
                         <span>{stay.location}</span>
                       </div>
                       <div className="flex items-center gap-1.5 bg-dark-950/70 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs border border-white/10">
-                        <Star className="w-3.5 h-3.5 fill-primary-400 text-primary-400" />
-                        <span className="font-bold">{stay.rating}</span>
-                        <span className="text-gray-300">({stay.reviewCount} reviews)</span>
+                        <span className="font-bold">Visited by 100+ families</span>
                       </div>
                     </div>
                   </div>
@@ -277,6 +278,7 @@ export function HomestaysClient() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="shrink-0 p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
                           title={`WhatsApp inquiry for ${stay.title}`}
                           aria-label={`WhatsApp inquiry for ${stay.title}`}
@@ -294,7 +296,7 @@ export function HomestaysClient() {
       </section>
 
       <section className="py-20 bg-dark-950 text-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="bg-gradient-to-r from-primary-950/60 via-dark-900 to-primary-950/60 p-8 sm:p-12 rounded-3xl border border-primary-500/30 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="max-w-2xl">
               <span className="text-primary-500 font-bold tracking-widest uppercase text-xs block mb-2">
@@ -341,7 +343,7 @@ export function HomestaysClient() {
       </section>
 
       <section className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-primary-500 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">
               WHY CHOOSE SHRINIKA STAYS
